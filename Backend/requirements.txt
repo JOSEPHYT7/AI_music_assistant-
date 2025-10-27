@@ -1,0 +1,72 @@
+# FastAPI and Web Framework
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+python-multipart==0.0.6
+aiofiles==23.2.1
+
+# Database
+motor==3.3.2
+pymongo==4.6.0
+beanie==1.23.6
+
+# Task Queue and Caching
+celery==5.3.4
+redis==5.0.1
+
+# AI/ML Libraries
+librosa==0.10.1
+music21==9.1.0
+pretty-midi==0.2.10
+transformers==4.35.2
+torch==2.1.1
+torchaudio==2.1.1
+numpy==1.24.3
+scipy==1.11.4
+scikit-learn==1.3.2
+openai-whisper==20231117
+huggingface-hub==0.19.4
+
+# Deep Learning Libraries
+tensorflow==2.13.0
+keras==2.13.1
+pytorch-lightning==2.1.0
+wandb==0.16.0
+tensorboard==2.13.0
+optuna==3.4.0
+
+# Audio Processing
+soundfile==0.12.1
+pydub==0.25.1
+webrtcvad==2.0.10
+
+# PDF and Document Generation
+reportlab==4.0.7
+Pillow==10.1.0
+lxml==4.9.3
+
+# Music Theory and Notation
+mido==1.3.0
+pyfluidsynth==1.3.1
+
+# HTTP and API
+httpx==0.25.2
+requests==2.31.0
+
+# Environment and Configuration
+python-dotenv==1.0.0
+pydantic==2.5.0
+pydantic-settings==2.1.0
+
+# Development and Testing
+pytest==7.4.3
+pytest-asyncio==0.21.1
+black==23.11.0
+flake8==6.1.0
+
+# Security
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-multipart==0.0.6
+
+# Monitoring and Logging
+structlog==23.2.0
