@@ -2,149 +2,101 @@ import React from 'react';
 
 const About = () => {
   return (
-    <div className="min-h-screen py-8 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-12">
-          <h1 className="text-3xl md:text-4xl font-bold text-white mb-4">
+    <div className="min-h-screen py-10 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-3xl mx-auto">
+        <div className="mb-10">
+          <h1 className="text-2xl font-semibold text-slate-100 mb-2">
             About AI Music Assistant
           </h1>
-          <p className="text-gray-300 text-lg">
-            Transforming the way we create and understand music through artificial intelligence
+          <p className="text-slate-400 text-sm">
+            Turn any song into a play guide so you can learn to play it on piano.
           </p>
         </div>
 
-        {/* Project Description */}
-        <div className="glass-effect rounded-2xl p-8 mb-8">
-          <h2 className="text-2xl font-bold text-white mb-6">Project Overview</h2>
-          <p className="text-gray-300 text-lg leading-relaxed mb-6">
-            The AI Music Assistant is an innovative project that bridges the gap between human creativity and 
-            musical composition. Our system can analyze lyrics or voice recordings and automatically generate 
-            corresponding musical notes, chord progressions, and professional sheet music.
+        <div className="modern-card rounded-xl p-6 mb-6">
+          <h2 className="text-sm font-semibold text-slate-200 uppercase tracking-wider mb-4">Project overview</h2>
+          <p className="text-slate-400 text-sm leading-relaxed mb-4">
+            The AI Music Assistant takes a song file (MP3, WAV, or MIDI) and processes it to generate a
+            <span className="text-slate-200 font-medium"> play guide</span> and <span className="text-slate-200 font-medium">sheet music</span>.
+            The play guide tells you at each moment which piano keys to press (right hand and left hand).
           </p>
-          <p className="text-gray-300 text-lg leading-relaxed">
-            This project demonstrates the power of modern AI technologies in creative applications, making 
-            music composition accessible to everyone, regardless of their musical training or experience.
+          <p className="text-slate-400 text-sm leading-relaxed">
+            You get a text learning guide (by second) and a CSV with time, piano key, duration, and hand — plus
+            simple sheet music as image and PDF. The system uses pitch detection and note segmentation to build
+            these outputs from your uploaded song.
           </p>
         </div>
 
-        {/* Features */}
-        <div className="glass-effect rounded-2xl p-8 mb-8">
-          <h2 className="text-2xl font-bold text-white mb-6">Key Features</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="space-y-4">
-              <div className="flex items-start space-x-3">
-                <span className="text-2xl">🎵</span>
-                <div>
-                  <h3 className="text-lg font-semibold text-white">Lyrics Analysis</h3>
-                  <p className="text-gray-300">AI-powered analysis of song lyrics to generate appropriate musical accompaniment</p>
-                </div>
-              </div>
-              <div className="flex items-start space-x-3">
-                <span className="text-2xl">🎤</span>
-                <div>
-                  <h3 className="text-lg font-semibold text-white">Voice Recognition</h3>
-                  <p className="text-gray-300">Advanced speech-to-music conversion using state-of-the-art audio processing</p>
-                </div>
-              </div>
-              <div className="flex items-start space-x-3">
-                <span className="text-2xl">🎼</span>
-                <div>
-                  <h3 className="text-lg font-semibold text-white">Sheet Music Generation</h3>
-                  <p className="text-gray-300">Automatic generation of professional sheet music in PDF format</p>
-                </div>
-              </div>
+        <div className="modern-card rounded-xl p-6 mb-6">
+          <h2 className="text-sm font-semibold text-slate-200 uppercase tracking-wider mb-4">Key features</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <h3 className="text-slate-100 font-medium text-sm mt-2">Song upload</h3>
+              <p className="text-slate-500 text-xs mt-0.5">Upload MP3, WAV, or MIDI — one file, one play guide.</p>
             </div>
-            <div className="space-y-4">
-              <div className="flex items-start space-x-3">
-                <span className="text-2xl">🎹</span>
-                <div>
-                  <h3 className="text-lg font-semibold text-white">Chord Progression</h3>
-                  <p className="text-gray-300">Intelligent chord progression suggestions based on musical theory</p>
-                </div>
-              </div>
-              <div className="flex items-start space-x-3">
-                <span className="text-2xl">📱</span>
-                <div>
-                  <h3 className="text-lg font-semibold text-white">Responsive Design</h3>
-                  <p className="text-gray-300">Modern, mobile-friendly interface that works on all devices</p>
-                </div>
-              </div>
-              <div className="flex items-start space-x-3">
-                <span className="text-2xl">⚡</span>
-                <div>
-                  <h3 className="text-lg font-semibold text-white">Real-time Processing</h3>
-                  <p className="text-gray-300">Fast and efficient processing for immediate results</p>
-                </div>
-              </div>
+            <div>
+              <h3 className="text-slate-100 font-medium text-sm mt-2">Play guide (learn)</h3>
+              <p className="text-slate-500 text-xs mt-0.5">At each second, which keys to press (right/left hand).</p>
+            </div>
+            <div>
+              <h3 className="text-slate-100 font-medium text-sm mt-2">Play guide (CSV)</h3>
+              <p className="text-slate-500 text-xs mt-0.5">Time, piano key, duration, hand — download and use anywhere.</p>
+            </div>
+            <div>
+              <h3 className="text-slate-100 font-medium text-sm mt-2">Sheet music</h3>
+              <p className="text-slate-500 text-xs mt-0.5">Staff notation as image and PDF.</p>
+            </div>
+            <div>
+              <h3 className="text-slate-100 font-medium text-sm mt-2">Key & chords</h3>
+              <p className="text-slate-500 text-xs mt-0.5">Detected key and chord information from the song.</p>
+            </div>
+            <div>
+              <h3 className="text-slate-100 font-medium text-sm mt-2">Processing</h3>
+              <p className="text-slate-500 text-xs mt-0.5">Pitch detection and note segmentation on the backend.</p>
             </div>
           </div>
         </div>
 
-        {/* Technologies */}
-        <div className="glass-effect rounded-2xl p-8 mb-8">
-          <h2 className="text-2xl font-bold text-white mb-6">Technologies Used</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="modern-card rounded-xl p-6 mb-6">
+          <h2 className="text-sm font-semibold text-slate-200 uppercase tracking-wider mb-4">Technologies</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div>
-              <h3 className="text-lg font-semibold text-white mb-4">Frontend</h3>
-              <ul className="space-y-2 text-gray-300">
-                <li>• React.js - Modern UI framework</li>
-                <li>• Tailwind CSS - Utility-first styling</li>
-                <li>• React Router - Client-side routing</li>
-                <li>• HTML5 Audio API - Voice recording</li>
-                <li>• Axios - HTTP client</li>
+              <h3 className="text-slate-200 font-medium text-sm mb-2">Frontend</h3>
+              <ul className="text-slate-500 text-xs space-y-1">
+                <li>React.js, Tailwind CSS, React Router, Axios</li>
               </ul>
             </div>
             <div>
-              <h3 className="text-lg font-semibold text-white mb-4">Backend & AI</h3>
-              <ul className="space-y-2 text-gray-300">
-                <li>• PyTorch - Deep learning framework</li>
-                <li>• Whisper ASR - Speech recognition</li>
-                <li>• Music21 - Music analysis and generation</li>
-                <li>• Python - Backend development</li>
-                <li>• FastAPI - REST API framework</li>
+              <h3 className="text-slate-200 font-medium text-sm mb-2">Backend</h3>
+              <ul className="text-slate-500 text-xs space-y-1">
+                <li>CREPE (pitch detection), Music21, Python, FastAPI</li>
               </ul>
             </div>
           </div>
         </div>
 
-        {/* Team */}
-        <div className="glass-effect rounded-2xl p-8 mb-8">
-          <h2 className="text-2xl font-bold text-white mb-6">Development Team</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="text-center">
-              <div className="text-4xl mb-4">👨‍💻</div>
-              <h3 className="text-lg font-semibold text-white">Student Developers</h3>
-              <p className="text-gray-300">Computer Science Engineering Students</p>
+        <div className="modern-card rounded-xl p-6 mb-6">
+          <h2 className="text-sm font-semibold text-slate-200 uppercase tracking-wider mb-4">Team</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <h3 className="text-slate-100 font-medium text-sm">Student developers</h3>
+              <p className="text-slate-500 text-xs mt-0.5">Computer Science Engineering</p>
             </div>
-            <div className="text-center">
-              <div className="text-4xl mb-4">👨‍🏫</div>
-              <h3 className="text-lg font-semibold text-white">Project Guide</h3>
-              <p className="text-gray-300">Faculty Supervisor</p>
+            <div>
+              <h3 className="text-slate-100 font-medium text-sm">Project guide</h3>
+              <p className="text-slate-500 text-xs mt-0.5">Faculty supervisor</p>
             </div>
           </div>
         </div>
 
-        {/* Future Enhancements */}
-        <div className="glass-effect rounded-2xl p-8">
-          <h2 className="text-2xl font-bold text-white mb-6">Future Enhancements</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="flex items-center space-x-3">
-              <span className="text-xl">🎸</span>
-              <span className="text-gray-300">Multiple instrument support</span>
-            </div>
-            <div className="flex items-center space-x-3">
-              <span className="text-xl">🎨</span>
-              <span className="text-gray-300">Customizable music styles</span>
-            </div>
-            <div className="flex items-center space-x-3">
-              <span className="text-xl">🔊</span>
-              <span className="text-gray-300">Audio playback functionality</span>
-            </div>
-            <div className="flex items-center space-x-3">
-              <span className="text-xl">☁️</span>
-              <span className="text-gray-300">Cloud storage integration</span>
-            </div>
-          </div>
+        <div className="modern-card rounded-xl p-6">
+          <h2 className="text-sm font-semibold text-slate-200 uppercase tracking-wider mb-4">Future enhancements</h2>
+          <ul className="text-slate-400 text-sm space-y-2">
+            <li>Multiple instrument support</li>
+            <li>Play-along audio</li>
+            <li>Mobile-friendly practice view</li>
+            <li>Save and share play guides</li>
+          </ul>
         </div>
       </div>
     </div>

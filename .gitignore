@@ -68,6 +68,9 @@ dist/
 uploads/
 generated/
 
+# Pipeline output folder (all generated files go here)
+Backend/pitch_backend/Output file/
+
 # Database
 *.db
 *.sqlite

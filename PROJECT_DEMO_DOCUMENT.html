@@ -1,0 +1,1425 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI Music Assistant — Project Demonstration Document</title>
+  <style>
+    :root{
+      --ink:#111827;
+      --muted:#4b5563;
+      --line:#e5e7eb;
+      --card:#ffffff;
+      --bg:#f8fafc;
+      --blue:#2563eb;
+      --purple:#7c3aed;
+      --green:#16a34a;
+      --softBlue:#dbeafe;
+      --softPurple:#ede9fe;
+      --softGreen:#dcfce7;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--ink);
+      font: 15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji";
+    }
+    .page{
+      max-width: 980px;
+      margin: 28px auto 60px;
+      padding: 0 18px;
+    }
+    header{
+      background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 55%, #a855f7 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 26px 22px;
+      box-shadow: 0 14px 32px rgba(2,6,23,.12);
+    }
+    header h1{margin:0 0 6px; font-size: 28px; letter-spacing:.2px}
+    header p{margin:0; opacity:.95; max-width: 78ch}
+    .card{
+      margin-top: 18px;
+      background: var(--card);
+      border:1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 18px;
+      box-shadow: 0 10px 20px rgba(2,6,23,.06);
+    }
+    h2{margin: 0 0 10px; font-size: 20px}
+    h3{margin: 14px 0 8px; font-size: 16px}
+    p{margin: 8px 0; color: var(--ink)}
+    .muted{color: var(--muted)}
+    ul,ol{margin: 8px 0 8px 20px}
+    li{margin: 4px 0}
+    .pillRow{display:flex; flex-wrap:wrap; gap:10px; margin-top: 10px}
+    .pill{
+      padding: 8px 10px;
+      border-radius: 999px;
+      border:1px solid var(--line);
+      background:#fff;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 900px){
+      .grid{grid-template-columns: 1.1fr .9fr}
+    }
+    .figure{
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fff;
+    }
+    .figure img{
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+    .caption{
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .callout{
+      border-left: 4px solid var(--blue);
+      background: #eff6ff;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin: 10px 0;
+      color: #0f172a;
+    }
+    .callout.purple{
+      border-left-color: var(--purple);
+      background: #f5f3ff;
+    }
+    .callout.green{
+      border-left-color: var(--green);
+      background: #f0fdf4;
+    }
+    code{
+      background:#0b1020;
+      color:#e5e7eb;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    .tagRow{display:flex; flex-wrap:wrap; gap:8px; margin: 8px 0 4px}
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border:1px solid var(--line);
+      background:#fff;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .tag b{color: var(--ink)}
+    .toc{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 900px){
+      .toc{grid-template-columns: 1fr 1fr}
+    }
+    .toc a{
+      display:block;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background:#fff;
+      text-decoration:none;
+      color: var(--ink);
+    }
+    .toc a:hover{border-color:#cbd5e1}
+    .toc small{display:block; color: var(--muted); margin-top: 2px}
+    table{
+      width: 100%;
+      border-collapse: collapse;
+      overflow:hidden;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background:#fff;
+    }
+    th, td{
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      text-align: left;
+    }
+    th{
+      font-size: 13px;
+      color: #0f172a;
+      background:#f1f5f9;
+    }
+    tr:last-child td{border-bottom:none}
+    .mono{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+    }
+    .twoCol{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items:start;
+    }
+    @media (min-width: 900px){
+      .twoCol{grid-template-columns: 1fr 1fr}
+    }
+    .printHint{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      border:1px dashed #cbd5e1;
+      background:#fff;
+      padding: 12px;
+      border-radius: 12px;
+      margin-top: 14px;
+    }
+    .printHint b{white-space:nowrap}
+    .kbd{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background:#f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    @media print{
+      body{background:#fff}
+      header{box-shadow:none}
+      .card{box-shadow:none}
+      .page{margin: 0; max-width: none}
+      .printHint{display:none}
+    }
+    /* SVG text rendering */
+    svg text{font-family: system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial; fill: #0f172a}
+    .svg-muted{fill:#334155}
+    .boxBlue{fill: var(--softBlue); stroke: #93c5fd}
+    .boxPurple{fill: var(--softPurple); stroke: #c4b5fd}
+    .boxGreen{fill: var(--softGreen); stroke: #86efac}
+    .boxStroke{stroke-width: 2}
+    .arrow{stroke:#64748b; stroke-width:2.5; fill:none; marker-end:url(#arrowHead)}
+    .small{font-size: 12px}
+    .mid{font-size: 13px}
+    .big{font-size: 15px; font-weight: 700}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>AI Music Assistant — Project Demonstration</h1>
+      <p>
+        A simple, reviewer-friendly explanation of how our system converts a <b>song input</b> into a <b>musical sheet</b>
+        using the <b>CREPE deep-learning model</b> (pitch detection) + note representation + chord detection + key detection.
+      </p>
+      <p style="margin-top:8px; opacity:.95">
+        <b>College:</b> G. Pullaiah College Of Engineering And Technology &nbsp;·&nbsp;
+        <b>Guide:</b> JayaBabu Sir
+      </p>
+      <div class="pillRow" aria-label="Quick summary pills">
+        <div class="pill">Input: MP3/WAV song</div>
+        <div class="pill">Deep learning: CREPE pitch (Hz + confidence)</div>
+        <div class="pill">Music theory: notes → chords → key</div>
+        <div class="pill">Output: keyboard+sections sheet (easy for non-musicians)</div>
+      </div>
+    </header>
+
+    <div class="printHint" role="note">
+      <b>Export to PDF:</b>
+      <div class="muted">
+        Open this file in Chrome/Edge → Press <span class="kbd">Ctrl</span> + <span class="kbd">P</span> →
+        choose <b>Save as PDF</b> → (optional) enable <b>Background graphics</b> for best visuals.
+      </div>
+    </div>
+
+    <section class="card" id="cover">
+      <h2>Cover Page (for submission)</h2>
+      <table aria-label="Cover details">
+        <tbody>
+          <tr><th style="width:220px">College</th><td><b>G. Pullaiah College Of Engineering And Technology</b></td></tr>
+          <tr><th>Project Title</th><td><b>AI Music Assistant</b> — Song to Musical Sheet using CREPE (CNN)</td></tr>
+          <tr><th>Guide</th><td><b>JayaBabu Sir</b></td></tr>
+          <tr><th>Team</th><td>
+            <div class="tagRow" aria-label="Team members">
+              <span class="tag"><b>Abhishek</b> — Team Leader</span>
+              <span class="tag"><b>Joseph</b> — Team Member</span>
+              <span class="tag"><b>Vamsi</b> — Team Member</span>
+              <span class="tag"><b>Rakesh</b> — Team Member</span>
+            </div>
+          </td></tr>
+        </tbody>
+      </table>
+      <div class="callout">
+        <b>One-line goal:</b> Upload a song → the system detects pitch using a deep-learning CNN (CREPE) → converts it into notes → detects chords and key → generates a learner-friendly musical sheet (keyboard on top + note sections below).
+      </div>
+    </section>
+
+    <section class="card" id="toc">
+      <h2>Quick Table of Contents</h2>
+      <p class="muted">This is a “walk-through” document. If you’re in a review meeting, you can jump directly to the section being discussed.</p>
+      <div class="toc" role="navigation" aria-label="Table of contents">
+        <a href="#cover"><b>Cover Page</b><small>College, guide, team, goal</small></a>
+        <a href="#executive-summary"><b>Executive Summary</b><small>What the project does in 60 seconds</small></a>
+        <a href="#user-flow"><b>1) What the user does</b><small>Song input → results</small></a>
+        <a href="#pipeline"><b>2) Full pipeline flowchart</b><small>End-to-end view</small></a>
+        <a href="#blueprint-mvp"><b>3) Blueprint + MVP</b><small>Architecture + delivered scope</small></a>
+        <a href="#problem-objectives"><b>4) Problem & objectives</b><small>Why this project is needed + goals</small></a>
+        <a href="#pitch-basics"><b>5) Pitch & frequency basics</b><small>Hz, notes, octaves (with examples)</small></a>
+        <a href="#crepe-detailed"><b>6) Methodology (CREPE + post-processing)</b><small>Waveform → pitch → notes → chords → key</small></a>
+        <a href="#sheet-output"><b>7) Sheet generation</b><small>Keyboard-on-top + sections below</small></a>
+        <a href="#real-examples"><b>8) Worked examples + visuals</b><small>End-to-end examples + images</small></a>
+        <a href="#qa"><b>9) Reviewer-friendly Q&A</b><small>Common questions</small></a>
+        <a href="#summary"><b>10) Conclusion</b><small>Final wrap-up</small></a>
+      </div>
+    </section>
+
+    <section class="card" id="executive-summary">
+      <h2>Executive Summary (1 minute read)</h2>
+      <p>
+        <b>AI Music Assistant</b> converts an uploaded <b>song file</b> into a <b>learner-friendly musical sheet</b>.
+        The deep-learning part is <b>CREPE</b>, a CNN model that detects pitch directly from the <b>audio waveform</b> and outputs:
+        <b>pitch (Hz)</b> + <b>confidence</b> many times per second. Then our system converts that pitch timeline into
+        <b>discrete notes</b>, detects <b>chords</b> and the overall <b>key</b>, and finally generates the demo output:
+        a <b>keyboard map on top</b> and <b>INTRO/VERSE/CHORUS</b> note lines at the bottom (PDF/PNG).
+      </p>
+      <div class="callout green">
+        <b>Demo expectation:</b> upload → pitch detection runs → notes/chords/key are shown → the musical sheet is generated and downloadable.
+      </div>
+    </section>
+
+    <section class="card">
+      <span id="user-flow"></span>
+      <h2>1) What the user does (simple)</h2>
+      <ol>
+        <li>User uploads a <b>song file</b> (MP3/WAV).</li>
+        <li>The system analyzes it and generates:
+          <ul>
+            <li><b>Melody notes</b> (what notes are played/sung)</li>
+            <li><b>Chords</b> (the harmony behind the notes)</li>
+            <li><b>Key</b> (example: “C major”)</li>
+            <li><b>Musical sheet</b> for learning/playing (keyboard on top + notes below)</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <span id="pipeline"></span>
+      <h2>2) Big picture pipeline (flowchart)</h2>
+      <p class="muted">Two views are provided: a quick infographic and a detailed flowchart.</p>
+      <div class="figure" style="margin-top:12px">
+        <img src="docs/assets/docs_project_flow.png" alt="AI Music Assistant pipeline infographic" />
+        <div class="caption">Pipeline infographic — Upload song → CREPE pitch detection → notes → chords → key → sheet outputs.</div>
+      </div>
+      <div class="figure">
+        <!-- Figure 1: end-to-end pipeline -->
+        <svg viewBox="0 0 1060 420" width="100%" height="auto" role="img" aria-label="End-to-end pipeline flowchart">
+          <defs>
+            <marker id="arrowHead" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+              <path d="M0,0 L12,6 L0,12 Z" fill="#64748b"></path>
+            </marker>
+            <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.12"/>
+            </filter>
+          </defs>
+
+          <text x="530" y="28" text-anchor="middle" class="big">AI Music Assistant: End-to-End Pipeline</text>
+
+          <!-- Row 1 -->
+          <g filter="url(#shadow)">
+            <rect x="34" y="60" rx="16" ry="16" width="240" height="110" class="boxBlue boxStroke"></rect>
+            <text x="154" y="92" text-anchor="middle" class="big">1) Upload song</text>
+            <text x="154" y="116" text-anchor="middle" class="mid svg-muted">(MP3 / WAV)</text>
+            <text x="154" y="144" text-anchor="middle" class="small svg-muted">User selects a file</text>
+          </g>
+
+          <g filter="url(#shadow)">
+            <rect x="310" y="60" rx="16" ry="16" width="260" height="110" class="boxBlue boxStroke"></rect>
+            <text x="440" y="92" text-anchor="middle" class="big">2) Preprocess audio</text>
+            <text x="440" y="118" text-anchor="middle" class="mid svg-muted">mono + standard rate</text>
+            <text x="440" y="144" text-anchor="middle" class="small svg-muted">makes analysis stable</text>
+          </g>
+
+          <g filter="url(#shadow)">
+            <rect x="606" y="60" rx="16" ry="16" width="300" height="110" class="boxBlue boxStroke"></rect>
+            <text x="756" y="92" text-anchor="middle" class="big">3) CREPE model</text>
+            <text x="756" y="118" text-anchor="middle" class="mid svg-muted">pitch every ~10 ms</text>
+            <text x="756" y="142" text-anchor="middle" class="small svg-muted">+ confidence score</text>
+            <text x="756" y="162" text-anchor="middle" class="small svg-muted">CNN on waveform slices</text>
+          </g>
+
+          <!-- Arrows row 1 -->
+          <path d="M274 115 L310 115" class="arrow"></path>
+          <path d="M570 115 L606 115" class="arrow"></path>
+
+          <!-- Row 2 -->
+          <g filter="url(#shadow)">
+            <rect x="70" y="220" rx="16" ry="16" width="270" height="120" class="boxPurple boxStroke"></rect>
+            <text x="205" y="250" text-anchor="middle" class="big">4) Notes</text>
+            <text x="205" y="275" text-anchor="middle" class="mid svg-muted">pitch track →</text>
+            <text x="205" y="296" text-anchor="middle" class="mid svg-muted">discrete note events</text>
+            <text x="205" y="320" text-anchor="middle" class="small svg-muted">start / end / note name</text>
+          </g>
+
+          <g filter="url(#shadow)">
+            <rect x="388" y="220" rx="16" ry="16" width="270" height="120" class="boxPurple boxStroke"></rect>
+            <text x="523" y="250" text-anchor="middle" class="big">5) Chords</text>
+            <text x="523" y="276" text-anchor="middle" class="mid svg-muted">group notes in windows</text>
+            <text x="523" y="298" text-anchor="middle" class="mid svg-muted">match chord templates</text>
+            <text x="523" y="322" text-anchor="middle" class="small svg-muted">C, Am, G7, Fmaj7…</text>
+          </g>
+
+          <g filter="url(#shadow)">
+            <rect x="706" y="220" rx="16" ry="16" width="270" height="120" class="boxPurple boxStroke"></rect>
+            <text x="841" y="250" text-anchor="middle" class="big">6) Key</text>
+            <text x="841" y="276" text-anchor="middle" class="mid svg-muted">score 24 keys</text>
+            <text x="841" y="298" text-anchor="middle" class="mid svg-muted">using notes + chords</text>
+            <text x="841" y="322" text-anchor="middle" class="small svg-muted">“C major”, “A minor”…</text>
+          </g>
+
+          <!-- Arrows row 2 -->
+          <path d="M340 280 L388 280" class="arrow"></path>
+          <path d="M658 280 L706 280" class="arrow"></path>
+
+          <!-- Outputs -->
+          <g filter="url(#shadow)">
+            <rect x="700" y="60" rx="18" ry="18" width="0" height="0" fill="transparent"></rect>
+          </g>
+
+          <g filter="url(#shadow)">
+            <rect x="606" y="360" rx="16" ry="16" width="370" height="50" class="boxGreen boxStroke"></rect>
+            <text x="791" y="392" text-anchor="middle" class="big">7) Sheet outputs</text>
+            <text x="791" y="412" text-anchor="middle" class="small svg-muted">MusicXML + Simple Sheet + Keyboard+Sections</text>
+          </g>
+
+          <path d="M841 340 L841 360" class="arrow"></path>
+        </svg>
+        <div class="caption">Figure 1 — End-to-end pipeline from song input to musical sheet generation.</div>
+      </div>
+    </section>
+
+    <section class="card" id="blueprint-mvp">
+      <h2>3) Project Blueprint + MVP</h2>
+      <p class="muted">
+        This section shows the overall architecture (“blueprint”) and what the Minimum Viable Product (MVP) delivers for the review demo.
+      </p>
+      <h3>3.1 Blueprint (architecture)</h3>
+      <p class="muted">
+        The blueprint is a simple client–server architecture: the user interacts with a React frontend, which sends the song to a FastAPI backend.
+        The backend runs the audio pipeline (CREPE + post-processing) and returns files/JSON that the frontend can display and download.
+      </p>
+
+      <div class="figure" style="margin-top:12px">
+        <img src="docs/assets/docs_blueprint_architecture.png" alt="Project blueprint architecture diagram" />
+        <div class="caption">Blueprint — Architecture view: Frontend (React) → Backend (FastAPI) → Audio pipeline (CREPE + post-processing) → outputs.</div>
+      </div>
+
+      <h3>3.2 MVP (Minimum Viable Product)</h3>
+      <p class="muted">
+        The MVP is the smallest complete version that demonstrates the end-to-end goal in a review:
+        input song → pitch detection → notes/chords/key → sheet output.
+      </p>
+      <div class="figure" style="margin-top:12px">
+        <img src="docs/assets/docs_mvp_scope.png" alt="MVP scope vs future scope diagram" />
+        <div class="caption">MVP — What is delivered now vs future enhancements.</div>
+      </div>
+
+      <div class="callout">
+        <b>MVP outputs (what the reviewer can download):</b> sheet PDF/PNG (keyboard+sections), MusicXML, notes JSON/CSV, chords JSON/CSV, key JSON, play guide CSV/TXT.
+      </div>
+    </section>
+
+    <section class="card" id="problem-objectives">
+      <h2>4) Problem statement and objectives</h2>
+      <h3>4.1 Problem statement (simple)</h3>
+      <p class="muted">
+        Many learners want to play a song on a piano/keyboard, but they don’t have sheet music or they can’t read complex notation.
+        Turning a real audio song into clear “what keys to press” instructions is hard because of noise, drums, and multiple instruments.
+      </p>
+      <h3>4.2 Objectives</h3>
+      <ul>
+        <li><b>Detect pitch</b> from the uploaded song using deep learning (CREPE).</li>
+        <li><b>Convert pitch to notes</b> with start/end times (note representation).</li>
+        <li><b>Detect chords</b> to capture harmony and help the key decision.</li>
+        <li><b>Detect the key</b> (major/minor) to provide musical context.</li>
+        <li><b>Generate a readable learning sheet</b> (keyboard on top + sections below).</li>
+      </ul>
+      <h3>4.3 Success criteria (for review)</h3>
+      <ul>
+        <li><b>Pitch contour is stable</b> in clear melody sections (confidence high).</li>
+        <li><b>Notes look reasonable</b> (no random jumps every 10 ms; stable regions form notes).</li>
+        <li><b>Chords/key are musically plausible</b> for common progressions.</li>
+        <li><b>Sheet output is readable</b> and clearly shows what to play.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <span id="pitch-basics"></span>
+      <h2>5) Pitch & frequency basics (for non-technical reviewers)</h2>
+      <p><b>Pitch</b> means how “high” or “low” a sound is.</p>
+      <ul>
+        <li>Deep bass note = low pitch</li>
+        <li>High vocal/whistle = high pitch</li>
+      </ul>
+      <p>We describe pitch in two ways:</p>
+      <ul>
+        <li><b>Frequency (Hz)</b>: a scientific measurement (example: 440 Hz = note A4)</li>
+        <li><b>Note name</b>: musician-friendly label (example: A4, C#4, G3)</li>
+      </ul>
+      <div class="callout">
+        First we detect pitch as <b>Hz</b> over time, then we convert it into <b>notes</b> and finally into a <b>musical sheet</b>.
+      </div>
+
+      <h3>5.1) What is frequency (Hz) in simple words?</h3>
+      <p>
+        Every musical note is basically a vibration. <b>Frequency</b> tells us how fast that vibration repeats:
+      </p>
+      <ul>
+        <li><b>440 Hz</b> means: the waveform repeats about <b>440 times per second</b> (this is the standard tuning note <b>A4</b>).</li>
+        <li><b>Higher Hz</b> → higher pitch (sounds “more sharp / higher”).</li>
+        <li><b>Lower Hz</b> → lower pitch (sounds “deep / bass”).</li>
+      </ul>
+
+      <div class="twoCol">
+        <div>
+          <div class="callout purple">
+            <b>Very important rule (octaves):</b> when the frequency doubles, the note becomes the same letter but one octave higher.
+            <div class="tagRow">
+              <span class="tag"><b>A4</b> = 440 Hz</span>
+              <span class="tag"><b>A5</b> = 880 Hz</span>
+              <span class="tag"><b>A3</b> = 220 Hz</span>
+            </div>
+          </div>
+
+          <p class="muted">
+            That doubling rule is why we can treat notes as a repeating pattern (C, C#, D, …) across different octaves.
+          </p>
+
+          <h3>5.2) Example table: frequency → note name</h3>
+          <p class="muted">These are approximate standard values (A4 = 440 Hz tuning).</p>
+          <table aria-label="Hz to note examples">
+            <thead>
+              <tr>
+                <th>Note</th>
+                <th>Frequency (Hz)</th>
+                <th>What it sounds like</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><b>A3</b></td><td class="mono">220</td><td class="muted">Lower “A”, deeper</td></tr>
+              <tr><td><b>A4</b></td><td class="mono">440</td><td class="muted">Standard tuning note</td></tr>
+              <tr><td><b>A5</b></td><td class="mono">880</td><td class="muted">Same “A”, one octave higher</td></tr>
+              <tr><td><b>C4</b> (middle C)</td><td class="mono">261.63</td><td class="muted">Common reference note</td></tr>
+              <tr><td><b>E4</b></td><td class="mono">329.63</td><td class="muted">A bit higher than middle C</td></tr>
+              <tr><td><b>G4</b></td><td class="mono">392</td><td class="muted">Near the top of many melodies</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="figure">
+          <svg viewBox="0 0 520 420" width="100%" height="auto" role="img" aria-label="Frequency and octave diagram">
+            <defs>
+              <marker id="arrowHeadHz" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+                <path d="M0,0 L12,6 L0,12 Z" fill="#64748b"></path>
+              </marker>
+            </defs>
+            <text x="260" y="28" text-anchor="middle" class="big">Frequency (Hz) and Octaves</text>
+            <text x="260" y="56" text-anchor="middle" class="mid svg-muted">Doubling Hz = same note, higher octave</text>
+
+            <rect x="70" y="85" width="380" height="260" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="2"></rect>
+
+            <!-- Ladder -->
+            <line x1="120" y1="310" x2="400" y2="310" stroke="#94a3b8" stroke-width="2"></line>
+            <line x1="120" y1="250" x2="400" y2="250" stroke="#94a3b8" stroke-width="2"></line>
+            <line x1="120" y1="190" x2="400" y2="190" stroke="#94a3b8" stroke-width="2"></line>
+            <line x1="120" y1="130" x2="400" y2="130" stroke="#94a3b8" stroke-width="2"></line>
+
+            <circle cx="150" cy="310" r="8" fill="#2563eb"></circle>
+            <circle cx="250" cy="250" r="8" fill="#2563eb"></circle>
+            <circle cx="350" cy="190" r="8" fill="#2563eb"></circle>
+            <circle cx="420" cy="130" r="8" fill="#2563eb"></circle>
+
+            <text x="165" y="315" class="mid">A3</text>
+            <text x="165" y="335" class="small svg-muted">220 Hz</text>
+
+            <text x="265" y="255" class="mid">A4</text>
+            <text x="265" y="275" class="small svg-muted">440 Hz</text>
+
+            <text x="365" y="195" class="mid">A5</text>
+            <text x="365" y="215" class="small svg-muted">880 Hz</text>
+
+            <text x="435" y="135" class="mid">A6</text>
+            <text x="435" y="155" class="small svg-muted">1760 Hz</text>
+
+            <path d="M150 300 L250 260" stroke="#64748b" stroke-width="2.5" fill="none" marker-end="url(#arrowHeadHz)"></path>
+            <path d="M250 240 L350 200" stroke="#64748b" stroke-width="2.5" fill="none" marker-end="url(#arrowHeadHz)"></path>
+            <path d="M350 180 L420 140" stroke="#64748b" stroke-width="2.5" fill="none" marker-end="url(#arrowHeadHz)"></path>
+
+            <text x="260" y="382" text-anchor="middle" class="small svg-muted">
+              Summary: frequency tells “how fast it vibrates” (times per second)
+            </text>
+          </svg>
+          <div class="caption">Figure 1.1 — A note repeats every octave: double the frequency, same note letter, higher octave.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <span id="crepe-detailed"></span>
+      <h2>6) Methodology: CREPE (CNN) + post-processing (song → sheet)</h2>
+      <p class="muted">
+        This is the complete method used in our audio pipeline: preprocess → CREPE pitch detection → note representation → chord detection → key detection → sheet generation.
+      </p>
+
+      <div class="grid">
+        <div>
+          <h3>Step A — Preprocessing (make audio consistent)</h3>
+          <p class="muted">
+            Songs can have different formats, stereo channels, and quality. To keep results stable, we standardize audio:
+            convert to <b>mono</b> and a standard sample rate (commonly <b>16 kHz</b>).
+          </p>
+          <p>
+            <b>Simple analogy:</b> Like scanning documents — if every scan is different resolution, OCR quality changes. Standardizing audio makes the “scanner” consistent.
+          </p>
+
+          <h3>Step B — CREPE pitch detection (deep learning)</h3>
+          <p>
+            CREPE is a <b>pre-trained deep learning model</b> that listens to raw audio and outputs:
+          </p>
+          <ul>
+            <li><b>Pitch (Hz)</b> every tiny time step (~10 ms)</li>
+            <li><b>Confidence</b> (how sure the model is)</li>
+          </ul>
+          <p class="muted">
+            Confidence helps us ignore unreliable parts (silence, noise, drums, or heavy overlap).
+          </p>
+
+          <h3>6.1) What CREPE “sees” inside the song (more detailed)</h3>
+          <p>
+            Even though we upload a full song, the model does <b>not</b> analyze the entire song at once.
+            It works like a fast “listener” that checks the sound <b>many times per second</b>.
+          </p>
+          <ol>
+            <li><b>Standardize audio</b> so the model receives a predictable format (mono, standard sample rate).</li>
+            <li><b>Cut into tiny time slices</b> (for example ~10 ms steps). Each slice is like a tiny “snapshot” of sound.</li>
+            <li><b>Run the CNN</b> on each slice. The CNN is trained to recognize patterns that correspond to pitch.</li>
+            <li><b>Output pitch candidates</b> and select the best one for that time moment.</li>
+            <li><b>Confidence score</b> says how sure it is.</li>
+            <li><b>Smoothing</b> (often Viterbi) chooses a stable path so pitch doesn’t jump randomly between frames.</li>
+          </ol>
+
+          <div class="callout green">
+            <b>How we “know” the pitch:</b> the model outputs a pitch estimate for each frame + a confidence score.
+            When confidence is high, we trust it. When it is low, we treat it like “uncertain / probably noise”.
+          </div>
+        </div>
+
+        <div class="figure">
+          <!-- Figure 2: How CREPE works -->
+          <svg viewBox="0 0 520 420" width="100%" height="auto" role="img" aria-label="How CREPE finds pitch diagram">
+            <defs>
+              <marker id="arrowHead2" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+                <path d="M0,0 L12,6 L0,12 Z" fill="#64748b"></path>
+              </marker>
+            </defs>
+
+            <text x="260" y="26" text-anchor="middle" class="big">How CREPE Finds Pitch (simple)</text>
+
+            <!-- Waveform -->
+            <text x="60" y="60" class="mid" text-anchor="start">Audio waveform</text>
+            <path d="M30 90 C50 60,70 120,90 90 C110 60,130 120,150 90 C170 60,190 120,210 90 C230 60,250 120,270 90"
+                  stroke="#2563eb" stroke-width="3" fill="none"></path>
+            <path d="M270 90 C290 70,310 110,330 90 C350 70,370 110,390 90 C410 70,430 110,450 90"
+                  stroke="#2563eb" stroke-width="3" fill="none"></path>
+
+            <!-- Slices -->
+            <text x="260" y="140" text-anchor="middle" class="mid svg-muted">Split into short slices (~10 ms)</text>
+            <g>
+              <rect x="44" y="160" width="70" height="52" rx="8" fill="#dbeafe" stroke="#93c5fd" stroke-width="2"></rect>
+              <rect x="130" y="160" width="70" height="52" rx="8" fill="#dbeafe" stroke="#93c5fd" stroke-width="2"></rect>
+              <rect x="216" y="160" width="70" height="52" rx="8" fill="#dbeafe" stroke="#93c5fd" stroke-width="2"></rect>
+              <rect x="302" y="160" width="70" height="52" rx="8" fill="#dbeafe" stroke="#93c5fd" stroke-width="2"></rect>
+              <rect x="388" y="160" width="70" height="52" rx="8" fill="#dbeafe" stroke="#93c5fd" stroke-width="2"></rect>
+              <text x="260" y="200" text-anchor="middle" class="small svg-muted">…</text>
+            </g>
+
+            <!-- Arrow to CNN -->
+            <path d="M260 220 L260 246" stroke="#64748b" stroke-width="2.5" fill="none" marker-end="url(#arrowHead2)"></path>
+
+            <!-- CNN block -->
+            <rect x="110" y="258" width="300" height="86" rx="14" fill="#ede9fe" stroke="#c4b5fd" stroke-width="2"></rect>
+            <text x="260" y="290" text-anchor="middle" class="big">CREPE CNN</text>
+            <text x="260" y="315" text-anchor="middle" class="small svg-muted">Pattern-finding model trained on many examples</text>
+
+            <!-- Arrow to output -->
+            <path d="M260 346 L260 370" stroke="#64748b" stroke-width="2.5" fill="none" marker-end="url(#arrowHead2)"></path>
+
+            <!-- Output chart -->
+            <rect x="52" y="378" width="416" height="30" rx="10" fill="#dcfce7" stroke="#86efac" stroke-width="2"></rect>
+            <text x="260" y="399" text-anchor="middle" class="mid">Output: Pitch (Hz) + Confidence</text>
+          </svg>
+          <div class="caption">Figure 2 — CREPE processes tiny audio slices and outputs pitch plus a confidence score.</div>
+        </div>
+      </div>
+
+      <div class="figure" style="margin-top:12px">
+        <img src="docs/assets/docs_crepe_how_it_works.png" alt="How CREPE finds pitch (infographic)" />
+        <div class="caption">CREPE infographic — waveform slices → CNN → pitch candidates + confidence → smoothing.</div>
+      </div>
+
+      <div class="figure" style="margin-top:12px">
+        <svg viewBox="0 0 1060 360" width="100%" height="auto" role="img" aria-label="Pitch track and confidence diagram">
+          <defs>
+            <linearGradient id="confGrad" x1="0" x2="1">
+              <stop offset="0%" stop-color="#fecaca"></stop>
+              <stop offset="50%" stop-color="#fde68a"></stop>
+              <stop offset="100%" stop-color="#bbf7d0"></stop>
+            </linearGradient>
+          </defs>
+          <text x="530" y="28" text-anchor="middle" class="big">Example: What CREPE outputs across time</text>
+          <text x="530" y="54" text-anchor="middle" class="mid svg-muted">Pitch (Hz) per moment + confidence (how sure the model is)</text>
+
+          <!-- chart area -->
+          <rect x="60" y="80" width="940" height="220" rx="14" fill="#ffffff" stroke="#e5e7eb" stroke-width="2"></rect>
+          <text x="90" y="108" class="small svg-muted">Pitch (Hz)</text>
+          <text x="90" y="292" class="small svg-muted">Time →</text>
+
+          <!-- y-axis labels -->
+          <text x="76" y="140" class="small svg-muted" text-anchor="end">880</text>
+          <text x="76" y="200" class="small svg-muted" text-anchor="end">440</text>
+          <text x="76" y="260" class="small svg-muted" text-anchor="end">220</text>
+          <line x1="80" y1="150" x2="990" y2="150" stroke="#eef2f7"></line>
+          <line x1="80" y1="210" x2="990" y2="210" stroke="#eef2f7"></line>
+          <line x1="80" y1="270" x2="990" y2="270" stroke="#eef2f7"></line>
+
+          <!-- confidence bar legend -->
+          <rect x="720" y="90" width="240" height="14" rx="7" fill="url(#confGrad)" stroke="#e5e7eb"></rect>
+          <text x="720" y="120" class="small svg-muted">low confidence</text>
+          <text x="960" y="120" class="small svg-muted" text-anchor="end">high confidence</text>
+
+          <!-- pitch line (example) -->
+          <path d="M100 240
+                   C160 210, 200 210, 260 210
+                   C320 210, 360 180, 420 180
+                   C480 180, 520 210, 580 210
+                   C640 210, 680 230, 740 230
+                   C800 230, 860 200, 940 200"
+                fill="none" stroke="#2563eb" stroke-width="4"></path>
+
+          <!-- confidence dots (red -> yellow -> green) -->
+          <circle cx="100" cy="240" r="6" fill="#fca5a5"></circle>
+          <circle cx="180" cy="212" r="6" fill="#fde68a"></circle>
+          <circle cx="260" cy="210" r="6" fill="#bbf7d0"></circle>
+          <circle cx="420" cy="180" r="6" fill="#bbf7d0"></circle>
+          <circle cx="580" cy="210" r="6" fill="#fde68a"></circle>
+          <circle cx="740" cy="230" r="6" fill="#fca5a5"></circle>
+          <circle cx="940" cy="200" r="6" fill="#bbf7d0"></circle>
+
+          <text x="530" y="334" text-anchor="middle" class="small svg-muted">
+            Later steps drop low-confidence parts and turn the stable regions into notes.
+          </text>
+        </svg>
+        <div class="caption">Figure 2.1 — CREPE produces a pitch track over time; confidence tells how reliable each moment is.</div>
+      </div>
+
+      <h3>6.2) Inside CREPE’s CNN: convolution + pooling (our project view)</h3>
+      <p>
+        Your doubt was correct to ask: does the model first convert audio to an image? In CREPE, <b>no</b>.
+        It directly processes the <b>waveform numbers</b> using a <b>1D CNN</b> (convolution across time).
+      </p>
+      <div class="figure" style="margin-top:12px">
+        <img src="docs/assets/docs_cnn_conv_pool_audio.png" alt="CREPE CNN convolution and pooling on waveform frames diagram" />
+        <div class="caption">Figure 2.2 — CREPE CNN processing: waveform frame → Conv1D → feature maps → pooling → dense → pitch bins (probabilities).</div>
+      </div>
+      <div class="callout">
+        <b>Important:</b> the “pitch image/graph” you see is created <b>after</b> prediction. CREPE first outputs numbers:
+        <span class="mono">(time, pitch_hz, confidence)</span>. Then we plot those numbers into a graph.
+      </div>
+
+      <div class="twoCol">
+        <div>
+          <h3>What “convolution” means here</h3>
+          <p class="muted">
+            In audio, a convolution filter slides over the waveform and fires strongly when it sees a pattern it learned
+            (for example, repeating cycles that suggest a stable musical note).
+          </p>
+
+          <h3>Tiny numeric example (concept only)</h3>
+          <p class="muted">
+            Suppose one short waveform frame (a very small slice) is represented as a list of numbers. A filter is also a small list.
+            The filter slides and produces a “match score” at each position. Higher score = pattern found.
+          </p>
+          <table aria-label="Convolution and pooling example (concept)">
+            <thead>
+              <tr>
+                <th>Step</th>
+                <th>What happens</th>
+                <th>Why it helps pitch</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>Conv1D</b></td>
+                <td class="muted">Many filters scan the waveform frame → create feature maps</td>
+                <td class="muted">Detects periodic patterns (note cycles) + harmonic cues</td>
+              </tr>
+              <tr>
+                <td><b>ReLU</b></td>
+                <td class="muted">Keeps strong matches, removes negative noise</td>
+                <td class="muted">Makes signal clearer for the next layers</td>
+              </tr>
+              <tr>
+                <td><b>Pooling</b></td>
+                <td class="muted">Shrinks data by keeping strongest evidence (ex: max pooling)</td>
+                <td class="muted">More stable output, less sensitive to tiny shifts/noise</td>
+              </tr>
+              <tr>
+                <td><b>Dense</b></td>
+                <td class="muted">Combines learned features → scores many pitch candidates</td>
+                <td class="muted">Outputs probabilities across pitch bins (Hz range)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="figure">
+          <svg viewBox="0 0 520 420" width="100%" height="auto" role="img" aria-label="CNN workflow diagram for CREPE">
+            <defs>
+              <marker id="arrowHeadCNN" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+                <path d="M0,0 L12,6 L0,12 Z" fill="#64748b"></path>
+              </marker>
+            </defs>
+            <text x="260" y="26" text-anchor="middle" class="big">CREPE CNN workflow (simplified)</text>
+            <text x="260" y="50" text-anchor="middle" class="mid svg-muted">Waveform frame → conv/pool features → pitch bins</text>
+
+            <!-- waveform frame -->
+            <rect x="60" y="80" width="180" height="62" rx="12" fill="#dbeafe" stroke="#93c5fd" stroke-width="2"></rect>
+            <text x="150" y="107" text-anchor="middle" class="mid">Waveform</text>
+            <text x="150" y="128" text-anchor="middle" class="small svg-muted">short frame</text>
+            <path d="M78 128 C92 100, 108 148, 122 120 C136 95, 152 150, 166 122 C180 98, 196 145, 212 118"
+                  stroke="#2563eb" stroke-width="2.5" fill="none"></path>
+
+            <!-- arrow -->
+            <path d="M240 111 L270 111" stroke="#64748b" stroke-width="2.5" fill="none" marker-end="url(#arrowHeadCNN)"></path>
+
+            <!-- conv -->
+            <rect x="280" y="70" width="180" height="64" rx="12" fill="#ede9fe" stroke="#c4b5fd" stroke-width="2"></rect>
+            <text x="370" y="97" text-anchor="middle" class="mid">Conv1D layers</text>
+            <text x="370" y="118" text-anchor="middle" class="small svg-muted">pattern detectors</text>
+
+            <!-- pooling -->
+            <rect x="280" y="150" width="180" height="58" rx="12" fill="#ede9fe" stroke="#c4b5fd" stroke-width="2"></rect>
+            <text x="370" y="176" text-anchor="middle" class="mid">Pooling</text>
+            <text x="370" y="196" text-anchor="middle" class="small svg-muted">keep strongest evidence</text>
+
+            <!-- arrow down -->
+            <path d="M370 134 L370 150" stroke="#64748b" stroke-width="2.5" fill="none" marker-end="url(#arrowHeadCNN)"></path>
+
+            <!-- dense -->
+            <path d="M280 220 L460 220" stroke="#64748b" stroke-width="2.5" fill="none" marker-end="url(#arrowHeadCNN)"></path>
+            <rect x="60" y="210" width="180" height="64" rx="12" fill="#dcfce7" stroke="#86efac" stroke-width="2"></rect>
+            <text x="150" y="237" text-anchor="middle" class="mid">Dense layer</text>
+            <text x="150" y="258" text-anchor="middle" class="small svg-muted">combine features</text>
+
+            <!-- pitch bins -->
+            <rect x="280" y="250" width="180" height="120" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="2"></rect>
+            <text x="370" y="276" text-anchor="middle" class="mid">Pitch bins</text>
+            <text x="370" y="296" text-anchor="middle" class="small svg-muted">(many candidates)</text>
+            <line x1="304" y1="330" x2="436" y2="330" stroke="#cbd5e1" stroke-width="2"></line>
+            <line x1="304" y1="312" x2="436" y2="312" stroke="#cbd5e1" stroke-width="2"></line>
+            <line x1="304" y1="348" x2="436" y2="348" stroke="#cbd5e1" stroke-width="2"></line>
+            <circle cx="392" cy="312" r="6" fill="#fca5a5"></circle>
+            <circle cx="350" cy="330" r="6" fill="#fde68a"></circle>
+            <circle cx="418" cy="348" r="7" fill="#bbf7d0"></circle>
+            <text x="370" y="366" text-anchor="middle" class="small svg-muted">best bin → Hz</text>
+
+            <text x="260" y="404" text-anchor="middle" class="small svg-muted">
+              Output per frame: pitch (Hz) + confidence, then smoothing over time
+            </text>
+          </svg>
+          <div class="caption">Figure 2.2 — CREPE uses 1D convolutions on waveform frames (not images) and outputs pitch candidates.</div>
+        </div>
+      </div>
+
+      <h3>6.3) After the CNN finishes: what our project does next (notes → chords → key → sheet)</h3>
+      <p>
+        CREPE gives us a long list of predictions over time. After that, our pipeline is music-logic + formatting:
+      </p>
+      <ol>
+        <li><b>Filter by confidence</b> to ignore unreliable pitch moments.</li>
+        <li><b>Note representation</b>: merge stable pitch regions into discrete note events (start/end/duration/note name).</li>
+        <li><b>Chord detection</b>: group notes in short windows and match chord templates (C, Am, G7…).</li>
+        <li><b>Key detection</b>: score 24 keys and choose the best key (example: C major).</li>
+        <li><b>Sheet output</b>: generate beginner-friendly PDF/PNG and the demo sheet (keyboard on top + sections below).</li>
+      </ol>
+      <div class="callout green">
+        <b>In simple words:</b> CNN finds “what pitch is happening now”; our later steps turn that into “what notes to play”, then “what chords/key fit”, and finally a readable sheet.
+      </div>
+
+      <h3>Step C — Note representation (convert pitch line → real notes)</h3>
+      <p>
+        CREPE outputs a pitch value many times per second. But humans want notes like:
+        <b>“Play A4 for 0.5 seconds, then switch to G4.”</b>
+      </p>
+      <ul>
+        <li>We ignore frames with low confidence.</li>
+        <li>We group consecutive frames with similar pitch into one “note event”.</li>
+        <li>For each event we store start time, end time, note name (A4, C#4…), and average confidence.</li>
+      </ul>
+      <div class="callout">
+        <b>Non-technical analogy:</b> CREPE is like a speedometer reading every 10 ms. We convert it into “driving segments” like “you drove around 60 km/h for 10 seconds.”
+      </div>
+
+      <span id="notes-detailed"></span>
+      <h3>5) Pitch track → notes (more detailed with examples)</h3>
+      <p>
+        Here’s a simple example of what raw model output looks like, and how it becomes real notes.
+      </p>
+
+      <h3>5.1) Example: tiny timeline (time, frequency, confidence)</h3>
+      <table aria-label="Example pitch frames">
+        <thead>
+          <tr>
+            <th>Time (s)</th>
+            <th>Pitch (Hz)</th>
+            <th>Confidence</th>
+            <th>Interpretation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">0.00</td><td class="mono">440</td><td class="mono">0.92</td><td class="muted">High confidence → likely A4</td></tr>
+          <tr><td class="mono">0.01</td><td class="mono">441</td><td class="mono">0.90</td><td class="muted">Still A4 (tiny natural wobble)</td></tr>
+          <tr><td class="mono">0.02</td><td class="mono">0</td><td class="mono">0.10</td><td class="muted">Low confidence → ignore (noise/silence/drums)</td></tr>
+          <tr><td class="mono">0.03</td><td class="mono">392</td><td class="mono">0.86</td><td class="muted">High confidence → likely G4</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        Notice how pitch values can wiggle slightly. That’s normal (vibrato, articulation). We treat small wiggles as the <b>same note</b>.
+      </div>
+
+      <div class="figure" style="margin-top:12px">
+        <svg viewBox="0 0 1060 360" width="100%" height="auto" role="img" aria-label="Segmentation diagram">
+          <defs>
+            <marker id="arrowHeadSeg" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+              <path d="M0,0 L12,6 L0,12 Z" fill="#64748b"></path>
+            </marker>
+          </defs>
+          <text x="530" y="28" text-anchor="middle" class="big">How we convert a pitch line into discrete notes</text>
+          <text x="530" y="54" text-anchor="middle" class="mid svg-muted">Group stable regions + ignore low confidence + label with note names</text>
+
+          <rect x="60" y="80" width="940" height="220" rx="14" fill="#ffffff" stroke="#e5e7eb" stroke-width="2"></rect>
+          <text x="90" y="108" class="small svg-muted">Pitch over time</text>
+
+          <!-- pitch line -->
+          <path d="M120 240 C170 220, 210 220, 260 220 C310 220, 350 220, 400 220
+                   C450 220, 490 200, 540 200 C590 200, 630 200, 680 200
+                   C730 200, 770 230, 820 230 C870 230, 920 230, 960 230"
+                fill="none" stroke="#2563eb" stroke-width="4"></path>
+
+          <!-- low-confidence gap -->
+          <rect x="380" y="120" width="90" height="160" rx="10" fill="#fee2e2" stroke="#fecaca"></rect>
+          <text x="425" y="150" text-anchor="middle" class="small">Low confidence</text>
+          <text x="425" y="170" text-anchor="middle" class="small svg-muted">ignored</text>
+
+          <!-- note boxes -->
+          <rect x="120" y="260" width="220" height="32" rx="10" fill="#dcfce7" stroke="#86efac" stroke-width="2"></rect>
+          <text x="230" y="282" text-anchor="middle" class="mid">Note 1: A4</text>
+
+          <rect x="500" y="260" width="220" height="32" rx="10" fill="#dcfce7" stroke="#86efac" stroke-width="2"></rect>
+          <text x="610" y="282" text-anchor="middle" class="mid">Note 2: G4</text>
+
+          <path d="M340 276 L500 276" stroke="#64748b" stroke-width="2.5" fill="none" marker-end="url(#arrowHeadSeg)"></path>
+
+          <text x="530" y="334" text-anchor="middle" class="small svg-muted">
+            Output is a list of notes: start time, end time, duration, pitch (Hz), and note name.
+          </text>
+        </svg>
+        <div class="caption">Figure 3.1 — Note segmentation: stable pitch regions become note events; low-confidence regions are dropped.</div>
+      </div>
+
+      <h3>Step D — Chord detection (harmony)</h3>
+      <p>
+        Chords are the harmony behind the notes. We detect chords by looking at short time windows (example: 0.5 seconds),
+        collecting which notes are active, and matching them to known chord patterns (templates).
+      </p>
+      <ul>
+        <li>C major chord contains: C + E + G</li>
+        <li>A minor chord contains: A + C + E</li>
+        <li>G7 contains: G + B + D + F</li>
+      </ul>
+
+      <h3>Step E — Key detection (overall scale)</h3>
+      <p>
+        The key is the “home scale” of the song (example: C major, A minor). We score all 24 keys and choose the best match using notes + chord roots.
+      </p>
+
+      <span id="chords-keys"></span>
+      <div class="twoCol">
+        <div class="figure">
+          <svg viewBox="0 0 520 360" width="100%" height="auto" role="img" aria-label="Chord detection window diagram">
+            <text x="260" y="28" text-anchor="middle" class="big">Chord detection (simple view)</text>
+            <text x="260" y="54" text-anchor="middle" class="mid svg-muted">Look at a short time window and match a chord template</text>
+
+            <rect x="55" y="80" width="410" height="230" rx="14" fill="#ffffff" stroke="#e5e7eb" stroke-width="2"></rect>
+            <text x="90" y="110" class="small svg-muted">Window: 0.5 seconds</text>
+
+            <rect x="90" y="130" width="340" height="48" rx="12" fill="#ede9fe" stroke="#c4b5fd" stroke-width="2"></rect>
+            <text x="260" y="160" text-anchor="middle" class="mid">Notes present: C, E, G</text>
+
+            <rect x="90" y="195" width="340" height="48" rx="12" fill="#dbeafe" stroke="#93c5fd" stroke-width="2"></rect>
+            <text x="260" y="225" text-anchor="middle" class="mid">Match template → C major</text>
+
+            <rect x="90" y="260" width="340" height="36" rx="12" fill="#dcfce7" stroke="#86efac" stroke-width="2"></rect>
+            <text x="260" y="284" text-anchor="middle" class="mid">Output chord label: “C”</text>
+          </svg>
+          <div class="caption">Figure 4.1 — Chords are inferred by matching observed notes to chord patterns.</div>
+        </div>
+
+        <div class="figure">
+          <svg viewBox="0 0 520 360" width="100%" height="auto" role="img" aria-label="Key detection scoring diagram">
+            <text x="260" y="28" text-anchor="middle" class="big">Key detection (simple view)</text>
+            <text x="260" y="54" text-anchor="middle" class="mid svg-muted">Score each key by how many notes fit its scale</text>
+
+            <rect x="60" y="80" width="400" height="230" rx="14" fill="#ffffff" stroke="#e5e7eb" stroke-width="2"></rect>
+
+            <text x="95" y="120" class="mid">Candidate keys</text>
+            <rect x="95" y="140" width="330" height="40" rx="10" fill="#dcfce7" stroke="#86efac" stroke-width="2"></rect>
+            <text x="260" y="166" text-anchor="middle" class="mid">C major: best score</text>
+
+            <rect x="95" y="192" width="330" height="40" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="2"></rect>
+            <text x="260" y="218" text-anchor="middle" class="mid">G major: second</text>
+
+            <rect x="95" y="244" width="330" height="40" rx="10" fill="#fee2e2" stroke="#fecaca" stroke-width="2"></rect>
+            <text x="260" y="270" text-anchor="middle" class="mid">F# major: low score</text>
+          </svg>
+          <div class="caption">Figure 4.2 — The detected key is the one whose scale matches most of the notes/chords.</div>
+        </div>
+      </div>
+
+      <h3>Step F — Musical sheet generation (final output)</h3>
+      <p>
+        From notes, chords, and key we generate:
+      </p>
+      <ul>
+        <li><b>MusicXML</b> (opens in MuseScore/Finale/Sibelius)</li>
+        <li><b>Simple PDF/PNG</b> sheet for beginners (shows note names)</li>
+        <li><b>Demo learning sheet</b>: keyboard image on top + INTRO/VERSE/CHORUS note lines below</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <span id="sheet-output"></span>
+      <h2>7) Sheet generation (keyboard on top + note sections below)</h2>
+      <p class="muted">
+        This is the main demo output: even a non-musician can follow the keyboard map and play the note sequences.
+      </p>
+      <div class="figure" style="margin-top:12px">
+        <img src="docs/assets/docs_output_sheet_layout.png" alt="Generated musical sheet layout (infographic)" />
+        <div class="caption">Sheet layout infographic — keyboard map on top + sectioned note lines at the bottom.</div>
+      </div>
+      <div class="figure">
+        <!-- Figure 3: Output layout -->
+        <svg viewBox="0 0 1060 520" width="100%" height="auto" role="img" aria-label="Final sheet layout diagram">
+          <text x="530" y="28" text-anchor="middle" class="big">Generated Musical Sheet Layout</text>
+
+          <!-- Keyboard -->
+          <text x="80" y="72" class="mid">Keyboard map (find the keys)</text>
+          <g transform="translate(80,90)">
+            <!-- White keys -->
+            <g>
+              <!-- 21 white keys (3 octaves) -->
+              <script type="application/ecmascript"><![CDATA[]]></script>
+              <!-- Draw rectangles manually for print safety -->
+              <!-- 21 keys -->
+              <!-- Each key 38w x 110h -->
+              <!-- Labels repeat C D E F G A B -->
+            </g>
+            <!-- Draw keys -->
+            <!-- white -->
+            <!-- row -->
+            <!-- We draw 21 keys -->
+            <!-- key helper via repetition written out for PDF friendliness -->
+            <g>
+              <!-- white keys -->
+              <!-- key width=38 -->
+              <!-- y=0 -->
+              <!-- 0..20 -->
+              <!-- generated by hand for reliability -->
+              <!-- rects -->
+              <!-- First octave -->
+              <rect x="0" y="0" width="38" height="110" fill="#fff" stroke="#111827" stroke-width="1.6"></rect>
+              <rect x="38" y="0" width="38" height="110" fill="#fff" stroke="#111827" stroke-width="1.6"></rect>
+              <rect x="76" y="0" width="38" height="110" fill="#fff" stroke="#111827" stroke-width="1.6"></rect>
+              <rect x="114" y="0" width="38" height="110" fill="#fff" stroke="#111827" stroke-width="1.6"></rect>
+              <rect x="152" y="0" width="38" height="110" fill="#fff" stroke="#111827" stroke-width="1.6"></rect>
+              <rect x="190" y="0" width="38" height="110" fill="#fff" stroke="#111827" stroke-width="1.6"></rect>
+              <rect x="228" y="0" width="38" height="110" fill="#fff" stroke="#111827" stroke-width="1.6"></rect>
+              <!-- Second octave -->
+              <rect x="266" y="0" width="38" height="110" fill="#fff" stroke="#111827" stroke-width="1.6"></rect>
+              <rect x="304" y="0" width="38" height="110" fill="#fff" stroke="#111827" stroke-width="1.6"></rect>
+              <rect x="342" y="0" width="38" height="110" fill="#fff" stroke="#111827" stroke-width="1.6"></rect>
+              <rect x="380" y="0" width="38" height="110" fill="#fff" stroke="#111827" stroke-width="1.6"></rect>
+              <rect x="418" y="0" width="38" height="110" fill="#fff" stroke="#111827" stroke-width="1.6"></rect>
+              <rect x="456" y="0" width="38" height="110" fill="#fff" stroke="#111827" stroke-width="1.6"></rect>
+              <rect x="494" y="0" width="38" height="110" fill="#fff" stroke="#111827" stroke-width="1.6"></rect>
+              <!-- Third octave -->
+              <rect x="532" y="0" width="38" height="110" fill="#fff" stroke="#111827" stroke-width="1.6"></rect>
+              <rect x="570" y="0" width="38" height="110" fill="#fff" stroke="#111827" stroke-width="1.6"></rect>
+              <rect x="608" y="0" width="38" height="110" fill="#fff" stroke="#111827" stroke-width="1.6"></rect>
+              <rect x="646" y="0" width="38" height="110" fill="#fff" stroke="#111827" stroke-width="1.6"></rect>
+              <rect x="684" y="0" width="38" height="110" fill="#fff" stroke="#111827" stroke-width="1.6"></rect>
+              <rect x="722" y="0" width="38" height="110" fill="#fff" stroke="#111827" stroke-width="1.6"></rect>
+              <rect x="760" y="0" width="38" height="110" fill="#fff" stroke="#111827" stroke-width="1.6"></rect>
+            </g>
+            <!-- black keys -->
+            <g>
+              <!-- each black key 24w x 70h, placed after C,D,F,G,A -->
+              <rect x="28" y="0" width="24" height="70" fill="#111827"></rect>
+              <rect x="66" y="0" width="24" height="70" fill="#111827"></rect>
+              <rect x="142" y="0" width="24" height="70" fill="#111827"></rect>
+              <rect x="180" y="0" width="24" height="70" fill="#111827"></rect>
+              <rect x="218" y="0" width="24" height="70" fill="#111827"></rect>
+
+              <rect x="294" y="0" width="24" height="70" fill="#111827"></rect>
+              <rect x="332" y="0" width="24" height="70" fill="#111827"></rect>
+              <rect x="408" y="0" width="24" height="70" fill="#111827"></rect>
+              <rect x="446" y="0" width="24" height="70" fill="#111827"></rect>
+              <rect x="484" y="0" width="24" height="70" fill="#111827"></rect>
+
+              <rect x="560" y="0" width="24" height="70" fill="#111827"></rect>
+              <rect x="598" y="0" width="24" height="70" fill="#111827"></rect>
+              <rect x="674" y="0" width="24" height="70" fill="#111827"></rect>
+              <rect x="712" y="0" width="24" height="70" fill="#111827"></rect>
+              <rect x="750" y="0" width="24" height="70" fill="#111827"></rect>
+            </g>
+            <!-- labels -->
+            <g class="small svg-muted">
+              <text x="19" y="132" text-anchor="middle">C</text>
+              <text x="57" y="132" text-anchor="middle">D</text>
+              <text x="95" y="132" text-anchor="middle">E</text>
+              <text x="133" y="132" text-anchor="middle">F</text>
+              <text x="171" y="132" text-anchor="middle">G</text>
+              <text x="209" y="132" text-anchor="middle">A</text>
+              <text x="247" y="132" text-anchor="middle">B</text>
+
+              <text x="285" y="132" text-anchor="middle">C</text>
+              <text x="323" y="132" text-anchor="middle">D</text>
+              <text x="361" y="132" text-anchor="middle">E</text>
+              <text x="399" y="132" text-anchor="middle">F</text>
+              <text x="437" y="132" text-anchor="middle">G</text>
+              <text x="475" y="132" text-anchor="middle">A</text>
+              <text x="513" y="132" text-anchor="middle">B</text>
+
+              <text x="551" y="132" text-anchor="middle">C</text>
+              <text x="589" y="132" text-anchor="middle">D</text>
+              <text x="627" y="132" text-anchor="middle">E</text>
+              <text x="665" y="132" text-anchor="middle">F</text>
+              <text x="703" y="132" text-anchor="middle">G</text>
+              <text x="741" y="132" text-anchor="middle">A</text>
+              <text x="779" y="132" text-anchor="middle">B</text>
+            </g>
+          </g>
+
+          <!-- Notes area -->
+          <rect x="80" y="260" width="900" height="210" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"></rect>
+          <text x="530" y="292" text-anchor="middle" class="mid svg-muted">INTRO / VERSE / CHORUS sections (notes to play in order)</text>
+
+          <g class="mid">
+            <text x="150" y="330" text-anchor="middle" font-weight="700">INTRO:</text>
+            <text x="330" y="330" text-anchor="middle" font-weight="700">VERSE 1:</text>
+            <text x="530" y="330" text-anchor="middle" font-weight="700">CHORUS:</text>
+            <text x="730" y="330" text-anchor="middle" font-weight="700">VERSE 2:</text>
+            <text x="910" y="330" text-anchor="middle" font-weight="700">OUTRO:</text>
+          </g>
+
+          <g class="small svg-muted" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+            <text x="110" y="360">C  E  G  C  E  G</text>
+            <text x="260" y="360">G#  A  E  D#  C#  A</text>
+            <text x="470" y="360">G#  A  E  D#  A  B  C#  E</text>
+            <text x="670" y="360">G#  A  E  D#  C#  A</text>
+            <text x="850" y="360">E  G  B  E  G  B</text>
+
+            <text x="260" y="388">B  D#  G#  B  E  G#</text>
+            <text x="470" y="388">F#  A  D#  E  B  G#  A  C#</text>
+            <text x="670" y="388">B  D#  G#  B  E  G#</text>
+            <text x="850" y="388">C  E  G  C</text>
+          </g>
+
+          <!-- Side notes -->
+          <g class="mid svg-muted">
+            <text x="820" y="490">Right hand = melody (higher)</text>
+            <text x="820" y="512">Left hand = bass (lower)</text>
+          </g>
+        </svg>
+        <div class="caption">Figure 3 — The same “keyboard on top + note guide below” format used in our generated musical sheet.</div>
+      </div>
+    </section>
+
+    <section class="card" id="real-examples">
+      <h2>8) Worked examples + visuals (end-to-end)</h2>
+      <p class="muted">
+        This section gives concrete, realistic examples so reviewers can clearly see how the output is produced.
+        (Numbers are simplified for understanding, but match how the pipeline behaves.)
+      </p>
+
+      <h3>8.0) Demo walkthrough (what to show in review)</h3>
+      <ol>
+        <li><b>Upload a short audio file</b> (preferably with clear vocals/lead instrument).</li>
+        <li><b>Show pitch detection</b>: the pitch curve follows the melody, and confidence is high on clear notes.</li>
+        <li><b>Show note representation</b>: stable pitch regions become discrete notes (start/end + note name).</li>
+        <li><b>Show chords + key</b>: chords change slowly and the detected key looks plausible.</li>
+        <li><b>Show final sheet</b>: keyboard image on top + INTRO/VERSE/CHORUS note lines below (PDF/PNG).</li>
+      </ol>
+      <div class="callout green">
+        <b>Tip for best demo:</b> use a 15–30 second clip with a single strong melody. Full mixes with drums can reduce confidence.
+      </div>
+
+      <h3>8.1) Real example: Note representation (pitch frames → discrete note events)</h3>
+      <p>
+        After CREPE, we have a list of <b>frames</b> (tiny time steps). Each frame has:
+        <b>time</b>, <b>pitch in Hz</b>, and <b>confidence</b>.
+      </p>
+      <div class="callout purple">
+        <b>Rule we use:</b> ignore frames with low confidence, and group nearby pitch values into one note if the pitch stays “almost the same”.
+        Small wiggles are normal (vibrato), so we don’t treat every wiggle as a new note.
+      </div>
+
+      <table aria-label="Realistic CREPE frames example">
+        <thead>
+          <tr>
+            <th>Time (s)</th>
+            <th>Pitch (Hz)</th>
+            <th>Confidence</th>
+            <th>What we do</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">12.00</td><td class="mono">439.8</td><td class="mono">0.91</td><td class="muted">Keep (strong pitch, ~A4)</td></tr>
+          <tr><td class="mono">12.01</td><td class="mono">441.1</td><td class="mono">0.90</td><td class="muted">Keep (still A4, tiny wiggle)</td></tr>
+          <tr><td class="mono">12.02</td><td class="mono">440.4</td><td class="mono">0.93</td><td class="muted">Keep (still A4)</td></tr>
+          <tr><td class="mono">12.03</td><td class="mono">0</td><td class="mono">0.12</td><td class="muted">Drop (low confidence: noise/silence/drums)</td></tr>
+          <tr><td class="mono">12.04</td><td class="mono">392.0</td><td class="mono">0.88</td><td class="muted">Keep (new stable pitch: ~G4)</td></tr>
+          <tr><td class="mono">12.05</td><td class="mono">392.9</td><td class="mono">0.86</td><td class="muted">Keep (still G4)</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Resulting note events (what goes into the sheet)</h3>
+      <p class="muted">
+        From the frames above, the system produces discrete note events like this (start time, end time, note name).
+      </p>
+      <table aria-label="Segmented note events example">
+        <thead>
+          <tr>
+            <th>Note event</th>
+            <th>Start → End (s)</th>
+            <th>Avg Hz</th>
+            <th>Note name</th>
+            <th>Meaning</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Note #1</b></td>
+            <td class="mono">12.00 → 12.03</td>
+            <td class="mono">440.4</td>
+            <td><b>A4</b></td>
+            <td class="muted">Hold A4 briefly</td>
+          </tr>
+          <tr>
+            <td><b>Note #2</b></td>
+            <td class="mono">12.04 → 12.06</td>
+            <td class="mono">392.4</td>
+            <td><b>G4</b></td>
+            <td class="muted">Then switch to G4</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <b>How we know the note name:</b> the system converts Hz to the closest piano note (12-tone equal temperament).
+        Example: A4 ≈ 440 Hz, G4 ≈ 392 Hz, C4 (middle C) ≈ 261.63 Hz.
+      </div>
+
+      <h3>8.2) Real example: Chord detection (notes in a time window → chord label)</h3>
+      <p>
+        Chords are detected by scanning the song in short windows (example: <b>0.5 seconds</b>) and checking which notes are active.
+        We then match those notes against chord templates (major/minor/7th/sus, etc.).
+      </p>
+
+      <table aria-label="Chord detection example windows">
+        <thead>
+          <tr>
+            <th>Window (s)</th>
+            <th>Notes detected (ignoring octave)</th>
+            <th>Best-matching template</th>
+            <th>Chord output</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">20.0 → 20.5</td>
+            <td class="mono">C, E, G</td>
+            <td class="muted">Major chord template (root + 4 + 7)</td>
+            <td><b>C</b> (C major)</td>
+          </tr>
+          <tr>
+            <td class="mono">20.5 → 21.0</td>
+            <td class="mono">A, C, E</td>
+            <td class="muted">Minor chord template (root + 3 + 7)</td>
+            <td><b>Am</b> (A minor)</td>
+          </tr>
+          <tr>
+            <td class="mono">21.0 → 21.5</td>
+            <td class="mono">G, B, D, F</td>
+            <td class="muted">Dominant 7th template (root + 4 + 7 + 10)</td>
+            <td><b>G7</b></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout green">
+        <b>Why bass helps:</b> if we also detect a low bass note (left hand), we can guess the chord root more accurately
+        (for example, if the lowest note is C, it strongly hints “C chord”).
+      </div>
+
+      <h3>8.3) Real example: Key detection (choose the most likely key)</h3>
+      <p>
+        Key detection answers: <b>“What scale does this song mostly live in?”</b>
+        We score all 24 keys and pick the one that best fits the notes and chord roots.
+      </p>
+
+      <div class="twoCol">
+        <div>
+          <p><b>Example evidence from a song segment:</b></p>
+          <ul>
+            <li><b>Chords seen often:</b> C, F, G (very common in C major)</li>
+            <li><b>Notes seen often:</b> C, D, E, F, G, A, B (the C major scale)</li>
+            <li>Very few notes outside that set → strong match</li>
+          </ul>
+
+          <table aria-label="Key scoring example">
+            <thead>
+              <tr>
+                <th>Candidate key</th>
+                <th>Fit score (example)</th>
+                <th>Reason</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><b>C major</b></td><td class="mono">High</td><td class="muted">Most notes/chords are diatonic (inside the scale)</td></tr>
+              <tr><td><b>G major</b></td><td class="mono">Medium</td><td class="muted">Many notes fit, but some chords/notes fit better in C major</td></tr>
+              <tr><td><b>F# major</b></td><td class="mono">Low</td><td class="muted">Too many notes are “outside” that scale</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="figure">
+          <svg viewBox="0 0 520 360" width="100%" height="auto" role="img" aria-label="Key detection example diagram">
+            <text x="260" y="28" text-anchor="middle" class="big">Key detection example</text>
+            <text x="260" y="54" text-anchor="middle" class="mid svg-muted">Pick the key that explains the most notes</text>
+
+            <rect x="60" y="80" width="400" height="230" rx="14" fill="#ffffff" stroke="#e5e7eb" stroke-width="2"></rect>
+
+            <text x="95" y="120" class="mid">Song evidence</text>
+            <text x="95" y="150" class="small svg-muted">Notes: C D E F G A B</text>
+            <text x="95" y="172" class="small svg-muted">Chords: C  F  G</text>
+
+            <rect x="95" y="195" width="330" height="40" rx="10" fill="#dcfce7" stroke="#86efac" stroke-width="2"></rect>
+            <text x="260" y="221" text-anchor="middle" class="mid">Best key: C major</text>
+
+            <text x="95" y="262" class="small svg-muted">Alternatives shown as backup (top 2–3)</text>
+          </svg>
+          <div class="caption">Figure 8.1 — Key detection chooses the key that best explains the notes/chords.</div>
+        </div>
+      </div>
+
+      <h3>8.4) Real visuals (your project images)</h3>
+      <p class="muted">
+        The images below are the same ones you shared (<span class="mono">image1.png</span>, <span class="mono">image2.png</span>, <span class="mono">image3.png</span>).
+        They help reviewers connect the explanation to the actual project outputs.
+      </p>
+
+      <div class="figure" style="margin-top:12px">
+        <img src="docs/assets/image3.png" alt="AI Music Assistant pipeline diagram" />
+        <div class="caption">Project Image — End-to-end pipeline overview (upload → CREPE → notes → chords → key → sheet outputs).</div>
+      </div>
+
+      <div class="figure" style="margin-top:12px">
+        <img src="docs/assets/image2.png" alt="How CREPE finds pitch diagram" />
+        <div class="caption">Project Image — CREPE pitch detection explained (audio slices → CNN → pitch + confidence + smoothing).</div>
+      </div>
+
+      <div class="figure" style="margin-top:12px">
+        <img src="docs/assets/image1.png" alt="Generated musical sheet layout with keyboard on top and note sections below" />
+        <div class="caption">Project Image — Final generated musical sheet layout (keyboard on top + INTRO/VERSE/CHORUS note guide below).</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <span id="qa"></span>
+      <h2>9) Reviewer-friendly Q&A (short)</h2>
+      <h3>How do we know it’s deep learning?</h3>
+      <p class="muted">
+        CREPE is a <b>pre-trained Convolutional Neural Network (CNN)</b>. It learned pitch patterns from many examples.
+        The pitch values come from the neural network’s prediction (not from a simple rule-only DSP method).
+      </p>
+      <h3>Does CREPE convert waveform into an image first?</h3>
+      <p class="muted">
+        <b>No.</b> CREPE processes the <b>raw waveform</b> using <b>1D convolution</b>. The pitch “graph/image” is created later by plotting the output numbers (time, Hz, confidence).
+      </p>
+      <h3>What if many instruments play at once?</h3>
+      <ul>
+        <li>Pitch detection works best when there is a clear main melody (voice/lead instrument).</li>
+        <li>For complex mixes, confidence filtering helps.</li>
+        <li>Optional bass extraction improves chord and key clarity.</li>
+      </ul>
+      <h3>What can we export?</h3>
+      <ul>
+        <li><b>MusicXML</b> for notation software.</li>
+        <li><b>Beginner PDF/PNG</b> sheets.</li>
+        <li><b>Demo learning sheet</b> that non-musicians can understand quickly.</li>
+      </ul>
+      <h3>How can a reviewer “see” pitch detection is working?</h3>
+      <ul>
+        <li><b>Pitch contour</b> should follow the melody.</li>
+        <li><b>Confidence</b> should be high on clear notes and low on noise/drums.</li>
+        <li><b>Notes</b> should form stable events (not random jumps every frame).</li>
+      </ul>
+      <div class="callout">
+        Quick test: hum a single note (“Aaa”) and the model should show a stable pitch close to one note (example: A4 ≈ 440 Hz).
+      </div>
+    </section>
+
+    <section class="card" id="summary">
+      <h2>10) Conclusion</h2>
+      <p>
+        Our project takes a song, standardizes the audio, and uses the CREPE deep-learning model (a CNN on waveform frames) to detect pitch over time
+        along with a confidence score. It converts the continuous pitch track into discrete musical notes, then infers chords from short note windows and
+        detects the overall key by scoring how well notes/chords fit major/minor scales. Finally, it generates learner-friendly sheet outputs, including
+        a demo format with a piano keyboard diagram on top and sectioned note sequences (INTRO/VERSE/CHORUS) at the bottom so even non-technical reviewers
+        can understand what to play.
+      </p>
+      <h3>10.1 Key takeaway</h3>
+      <p class="muted">
+        <b>CREPE (CNN)</b> answers “what pitch is happening now?”, and our post-processing answers “what notes/chords/key does that become?” and finally “what should the learner play?”.
+      </p>
+      <p class="muted"><b>Tip:</b> Open this file and use <span class="kbd">Ctrl</span> + <span class="kbd">P</span> → <b>Save as PDF</b> to create your final submission PDF.</p>
+    </section>
+  </div>
+</body>
+</html>
+

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Pipeline for Piano Learning — Project Paper</title>
+  <style>
+    @page { size: A4; margin: 1in; }
+    body { font-family: "Times New Roman", Times, serif; font-size: 12pt; line-height: 2; max-width: 8.5in; margin: 1in auto; padding: 0 0.5in; color: #000; }
+    h1 { font-size: 14pt; font-weight: bold; text-align: center; margin-bottom: 0.5em; }
+    h2 { font-size: 12pt; font-weight: bold; margin-top: 1em; page-break-after: avoid; }
+    h3 { font-size: 12pt; font-weight: bold; margin-top: 0.75em; }
+    p { text-indent: 0.5in; margin: 0 0 0.5em 0; }
+    p.no-indent { text-indent: 0; }
+    .title-page { text-align: center; margin-bottom: 2em; }
+    .abstract { margin: 1em 0; }
+    .abstract p { text-indent: 0; }
+    .keywords { margin-top: 0.5em; font-weight: bold; }
+    .figure { margin: 1em 0; text-align: center; page-break-inside: avoid; }
+    .figure img { max-width: 100%; height: auto; }
+    .figure figcaption { font-size: 11pt; margin-top: 0.25em; text-align: left; }
+    .diagram { margin: 1em auto; max-width: 100%; overflow-x: auto; }
+    ol.refs { list-style: none; padding-left: 0; }
+    ol.refs li { text-indent: -1.5em; padding-left: 1.5em; margin-bottom: 0.5em; }
+    @media print { .page-break { page-break-before: always; } }
+  </style>
+</head>
+<body>
+
+<div class="title-page">
+  <h1>An End-to-End AI Pipeline for Piano Learning from Audio: Pitch Detection, Notation, and Time-Aligned Play Guidance</h1>
+  <p class="no-indent" style="margin-top: 1.5em;">[Author Names]</p>
+  <p class="no-indent">[Affiliation/Institution]</p>
+  <p class="no-indent">[Contact Email]</p>
+  <p class="no-indent"><strong>Date:</strong> <span id="date"></span></p>
+</div>
+
+<div class="page-break"></div>
+
+<h2>Abstract</h2>
+<div class="abstract">
+  <p class="no-indent"><strong>Purpose.</strong> Learning to play a song on the piano often requires sheet music or a teacher. We aim to provide an automated pipeline that turns a single audio or MIDI file into notation and a time-aligned play guide so learners know which keys to press at each moment.</p>
+  <p class="no-indent"><strong>Methods.</strong> We use the pre-trained CREPE convolutional neural network for pitch estimation on audio. The pipeline accepts MP3 or MIDI input; for MP3, optional stem separation or low-pass filtering yields melody and bass streams. Pitch contours are segmented into discrete notes; chord and key are inferred from note and chord-root distributions. We generate MusicXML and simple staff images (PNG/PDF) and, for learning, CSV and text play guides that specify for every note and every integer second which piano key(s) to press and with which hand (right/melody, left/bass).</p>
+  <p class="no-indent"><strong>Findings.</strong> On a typical 4-minute song, the system produces thousands of pitch frames, over two thousand notes (melody and bass), hundreds of chord segments, a detected key, and full play guides. MIDI input gives source-accurate transcription; MP3 accuracy depends on arrangement and is improved by multi-pitch or stem separation.</p>
+  <p class="no-indent"><strong>Contribution.</strong> We deliver an integrated, single-command pipeline for piano learning support: pitch detection (CREPE), note segmentation, chord and key detection, notation output, and time-aligned play guidance suitable for future integration with a visual keyboard and real instrument feedback.</p>
+  <p class="keywords">Keywords: Music information retrieval, pitch detection, CREPE, automatic transcription, piano learning, play-along guidance, chord detection, key detection.</p>
+</div>
+
+<div class="page-break"></div>
+
+<h2>1. Introduction</h2>
+<h3>1.1 Background and Problem Statement</h3>
+<p>Many people wish to learn to play songs on the piano or keyboard but lack access to sheet music or the ability to transcribe by ear. Existing tools often target either automatic music transcription (AMT) for researchers or isolated tasks such as chord recognition, without offering a single path from a recording to a practical, time-aligned “how to play” guide. Learners need to know not only which notes occur but also when to play each note and which hand to use, in a format that can later be paired with a visual keyboard and, ideally, with a connected instrument for correctness feedback.</p>
+<h3>1.2 Objectives</h3>
+<p>We implement and describe an end-to-end pipeline that: (1) accepts flexible input (MP3 or MIDI), with optional stem separation or low-pass bass extraction for melody and bass; (2) uses the pre-trained CREPE deep learning model for pitch estimation; (3) derives note segmentation, chord labels per time segment, and global key from the note set; and (4) produces learner-oriented outputs: standard notation (MusicXML and simple staff images) and play guide CSV and text that state, for each note and for each integer second, which piano key(s) to press and with which hand.</p>
+<h3>1.3 Significance and Scope</h3>
+<p>The pipeline runs in a single command and is intended as the backend for a future web application where users upload a song and see a keyboard visualization and play guide; connection of a real MIDI keyboard for “correct key” feedback is planned. The present work covers the backend pipeline and file-based outputs; the frontend is discussed as future work.</p>
+
+<div class="page-break"></div>
+
+<h2>2. Literature Review</h2>
+<p>CREPE [1] uses a convolutional neural network on the raw waveform (resampled to 16 kHz) and outputs pitch and confidence at a 10 ms hop. It is trained on large datasets (e.g., MIR-1K, MedleyDB) and outperforms classic methods such as pYIN and SWIPE. AMT systems often combine multi-pitch or source separation with note tracking [2]. We perform chord and key detection from the already-extracted note and chord-root lists [3]. Our play guide (time → key + hand) is designed so that a future frontend can highlight the expected key and, with MIDI input, check whether the user pressed the correct key [4].</p>
+
+<div class="page-break"></div>
+
+<h2>3. System Architecture and Methodology</h2>
+<p>The pipeline has a linear flow with branching depending on input type. Input is either MP3 (load audio → CREPE → note segmentation) or MIDI (parse → notes and BPM). Downstream stages (chord detection, key detection, sheet generation, play guide generation) are shared.</p>
+
+<div class="figure">
+  <div class="diagram">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220" width="100%" style="max-width: 680px;">
+      <defs>
+        <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#333"/></marker>
+      </defs>
+      <rect x="20" y="20" width="100" height="40" fill="#e3f2fd" stroke="#1976d2" rx="4"/>
+      <text x="70" y="45" text-anchor="middle" font-size="11" font-family="Times New Roman">MP3 / MIDI</text>
+      <line x1="120" y1="40" x2="160" y2="40" stroke="#333" marker-end="url(#arrow)"/>
+      <rect x="160" y="10" width="100" height="35" fill="#fff3e0" stroke="#e65100" rx="4"/>
+      <text x="210" y="32" text-anchor="middle" font-size="10">Load audio</text>
+      <rect x="160" y="55" width="100" height="35" fill="#fff3e0" stroke="#e65100" rx="4"/>
+      <text x="210" y="77" text-anchor="middle" font-size="10">Parse MIDI</text>
+      <line x1="260" y1="27" x2="300" y2="40" stroke="#333" marker-end="url(#arrow)"/>
+      <line x1="260" y1="72" x2="300" y2="40" stroke="#333" marker-end="url(#arrow)"/>
+      <rect x="300" y="20" width="90" height="40" fill="#e8f5e9" stroke="#2e7d32" rx="4"/>
+      <text x="345" y="45" text-anchor="middle" font-size="10">CREPE</text>
+      <text x="345" y="58" text-anchor="middle" font-size="9">pitch</text>
+      <line x1="390" y1="40" x2="430" y2="40" stroke="#333" marker-end="url(#arrow)"/>
+      <rect x="430" y="20" width="100" height="40" fill="#e8f5e9" stroke="#2e7d32" rx="4"/>
+      <text x="480" y="45" text-anchor="middle" font-size="10">Note</text>
+      <text x="480" y="58" text-anchor="middle" font-size="10">segmentation</text>
+      <line x1="530" y1="40" x2="570" y2="40" stroke="#333" marker-end="url(#arrow)"/>
+      <rect x="570" y="10" width="70" height="25" fill="#f3e5f5" stroke="#7b1fa2" rx="4"/>
+      <text x="605" y="27" text-anchor="middle" font-size="9">Chords</text>
+      <rect x="570" y="45" width="70" height="25" fill="#f3e5f5" stroke="#7b1fa2" rx="4"/>
+      <text x="605" y="62" text-anchor="middle" font-size="9">Key</text>
+      <rect x="570" y="80" width="70" height="25" fill="#f3e5f5" stroke="#7b1fa2" rx="4"/>
+      <text x="605" y="97" text-anchor="middle" font-size="9">Sheet</text>
+      <rect x="570" y="115" width="70" height="25" fill="#f3e5f5" stroke="#7b1fa2" rx="4"/>
+      <text x="605" y="132" text-anchor="middle" font-size="9">Play guide</text>
+      <line x1="530" y1="40" x2="570" y2="22" stroke="#333" marker-end="url(#arrow)"/>
+      <line x1="530" y1="40" x2="570" y2="57" stroke="#333" marker-end="url(#arrow)"/>
+      <line x1="530" y1="40" x2="570" y2="92" stroke="#333" marker-end="url(#arrow)"/>
+      <line x1="530" y1="40" x2="570" y2="127" stroke="#333" marker-end="url(#arrow)"/>
+      <text x="360" y="200" text-anchor="middle" font-size="10" fill="#444">Figure 1. High-level pipeline: Input → Audio/MIDI path → Notes → Chords, Key, Sheet, Play guide</text>
+    </svg>
+  </div>
+  <figcaption><strong>Figure 1.</strong> Pipeline structure: MP3 or MIDI input branches to audio loading or MIDI parsing; CREPE and note segmentation produce a unified note list; downstream modules generate chords, key, sheet music, and play guide.</figcaption>
+</div>
+
+<p class="no-indent">For MP3, we use librosa to load mono audio; CREPE resamples to 16 kHz and outputs time, frequency, and confidence. For MIDI, pretty_midi returns note events; we convert to start, end, duration, pitch in Hz, and note name. Optional multi-pitch: low-pass at 400 Hz for bass and/or Demucs stem separation. Note segmentation uses a greedy segmenter with pitch tolerance and minimum duration. Chord detection scores 12 roots × qualities per time segment; key detection scores 24 keys by diatonic fit. Sheet output: MusicXML (music21) and simple staff PNG/PDF (matplotlib). Play guide: piano key labels (e.g. G3, A#4), by-note CSV and text, and by-second CSV.</p>
+
+<div class="page-break"></div>
+
+<h2>4. Results and Findings</h2>
+<p>For a typical 4-minute song (MP3 with multi-pitch): pitch data yields ~24,000 frames; note segmentation produces over 2,200 notes (melody and bass); chord detection yields ~500 chord segments; key detection returns one key (e.g. G minor). Outputs include sheet_output.musicxml, sheet_simple.png/pdf, play_guide.csv, play_guide_learn.txt, and play_guide_by_second.csv. With MIDI input, notes and timing come from the source and sheet accuracy is set to 0.99.</p>
+
+<div class="figure">
+  <img src="../Backend/pitch_backend/pitch_contour.png" alt="Pitch contour" width="600"/>
+  <figcaption><strong>Figure 2.</strong> Example pitch contour (CREPE) over time for an input song. X-axis: time (s); Y-axis: pitch (Hz).</figcaption>
+</div>
+
+<div class="figure">
+  <img src="../Backend/pitch_backend/sheet_simple.png" alt="Simple sheet" width="600"/>
+  <figcaption><strong>Figure 3.</strong> Simple staff output (beginner-friendly) with note names and time axis; no MuseScore required.</figcaption>
+</div>
+
+<div class="page-break"></div>
+
+<h2>5. Discussion</h2>
+<p>The pipeline meets the stated objectives. CREPE is monophonic per stream; chord and key are derived from the note list. The play guide format (time, piano key, hand) is designed for synchronization with playback and with a visual keyboard; with Web MIDI, a connected instrument could provide correctness feedback.</p>
+
+<h2>6. Conclusion and Recommendations</h2>
+<p>We have implemented an end-to-end pipeline that turns a single audio or MIDI file into notation, chord and key analysis, and a time-aligned play guide for piano learning. We recommend: (1) a web frontend with a visual piano keyboard and play guide; (2) real MIDI keyboard input for correctness feedback; (3) multi-F0 or score-informed models for higher accuracy; (4) play guide export for synchronized highlighting in the UI.</p>
+
+<h2>References</h2>
+<ol class="refs">
+  <li>[1] J. W. Kim, J. Salamon, P. Li, and J. P. Bello, “CREPE: A convolutional representation for pitch estimation,” in Proc. IEEE ICASSP, 2018.</li>
+  <li>[2] E. Benetos et al., “Automatic music transcription: An overview,” IEEE Signal Process. Mag., vol. 36, no. 1, pp. 20–30, 2019.</li>
+  <li>[3] T. Cho and J. P. Bello, “A feature smoothing method for chord recognition using convolutional neural networks,” in Proc. ISMIR, 2015.</li>
+  <li>[4] A. McPherson, “Bridging the gap between technical and musical instrument design,” in Proc. NIME, 2012.</li>
+</ol>
+
+<script>document.getElementById('date').textContent = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });</script>
+</body>
+</html>

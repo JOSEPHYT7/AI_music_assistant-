@@ -1,0 +1,866 @@
+[
+  {
+    "start": 4.25,
+    "end": 5.36,
+    "duration_sec": 1.11,
+    "pitch_hz": 391.76,
+    "note_name": "G0",
+    "mean_confidence": 0.9271,
+    "voice": "melody"
+  },
+  {
+    "start": 4.28,
+    "end": 5.08,
+    "duration_sec": 0.8,
+    "pitch_hz": 391.75,
+    "note_name": "G0",
+    "mean_confidence": 0.8797,
+    "voice": "bass"
+  },
+  {
+    "start": 5.16,
+    "end": 5.34,
+    "duration_sec": 0.18,
+    "pitch_hz": 391.16,
+    "note_name": "G0",
+    "mean_confidence": 0.8631,
+    "voice": "bass"
+  },
+  {
+    "start": 5.36,
+    "end": 5.96,
+    "duration_sec": 0.6,
+    "pitch_hz": 439.67,
+    "note_name": "A0",
+    "mean_confidence": 0.7945,
+    "voice": "melody"
+  },
+  {
+    "start": 5.38,
+    "end": 5.41,
+    "duration_sec": 0.03,
+    "pitch_hz": 438.58,
+    "note_name": "A0",
+    "mean_confidence": 0.3588,
+    "voice": "bass"
+  },
+  {
+    "start": 5.43,
+    "end": 5.56,
+    "duration_sec": 0.13,
+    "pitch_hz": 440.33,
+    "note_name": "A0",
+    "mean_confidence": 0.387,
+    "voice": "bass"
+  },
+  {
+    "start": 5.64,
+    "end": 6.47,
+    "duration_sec": 0.83,
+    "pitch_hz": 220.27,
+    "note_name": "A-1",
+    "mean_confidence": 0.6207,
+    "voice": "bass"
+  },
+  {
+    "start": 6.01,
+    "end": 6.45,
+    "duration_sec": 0.44,
+    "pitch_hz": 219.41,
+    "note_name": "A-1",
+    "mean_confidence": 0.7418,
+    "voice": "melody"
+  },
+  {
+    "start": 6.49,
+    "end": 7.65,
+    "duration_sec": 1.16,
+    "pitch_hz": 392.0,
+    "note_name": "G0",
+    "mean_confidence": 0.8747,
+    "voice": "melody"
+  },
+  {
+    "start": 6.51,
+    "end": 6.54,
+    "duration_sec": 0.03,
+    "pitch_hz": 392.71,
+    "note_name": "G0",
+    "mean_confidence": 0.3579,
+    "voice": "bass"
+  },
+  {
+    "start": 6.55,
+    "end": 7.14,
+    "duration_sec": 0.59,
+    "pitch_hz": 391.97,
+    "note_name": "G0",
+    "mean_confidence": 0.5051,
+    "voice": "bass"
+  },
+  {
+    "start": 7.15,
+    "end": 7.19,
+    "duration_sec": 0.04,
+    "pitch_hz": 392.64,
+    "note_name": "G0",
+    "mean_confidence": 0.3535,
+    "voice": "bass"
+  },
+  {
+    "start": 7.25,
+    "end": 7.37,
+    "duration_sec": 0.12,
+    "pitch_hz": 392.61,
+    "note_name": "G0",
+    "mean_confidence": 0.349,
+    "voice": "bass"
+  },
+  {
+    "start": 7.38,
+    "end": 7.43,
+    "duration_sec": 0.05,
+    "pitch_hz": 392.78,
+    "note_name": "G0",
+    "mean_confidence": 0.2973,
+    "voice": "bass"
+  },
+  {
+    "start": 7.62,
+    "end": 8.7,
+    "duration_sec": 1.08,
+    "pitch_hz": 82.34,
+    "note_name": "E-2",
+    "mean_confidence": 0.7,
+    "voice": "bass"
+  },
+  {
+    "start": 7.67,
+    "end": 7.73,
+    "duration_sec": 0.06,
+    "pitch_hz": 394.22,
+    "note_name": "G0",
+    "mean_confidence": 0.3823,
+    "voice": "melody"
+  },
+  {
+    "start": 7.76,
+    "end": 8.24,
+    "duration_sec": 0.48,
+    "pitch_hz": 260.45,
+    "note_name": "C-1",
+    "mean_confidence": 0.5555,
+    "voice": "melody"
+  },
+  {
+    "start": 8.27,
+    "end": 8.53,
+    "duration_sec": 0.26,
+    "pitch_hz": 395.87,
+    "note_name": "G0",
+    "mean_confidence": 0.4289,
+    "voice": "melody"
+  },
+  {
+    "start": 8.74,
+    "end": 10.77,
+    "duration_sec": 2.03,
+    "pitch_hz": 72.85,
+    "note_name": "D-2",
+    "mean_confidence": 0.6784,
+    "voice": "bass"
+  },
+  {
+    "start": 9.08,
+    "end": 9.13,
+    "duration_sec": 0.05,
+    "pitch_hz": 72.5,
+    "note_name": "D-2",
+    "mean_confidence": 0.4041,
+    "voice": "melody"
+  },
+  {
+    "start": 9.32,
+    "end": 9.36,
+    "duration_sec": 0.04,
+    "pitch_hz": 73.11,
+    "note_name": "D-2",
+    "mean_confidence": 0.3644,
+    "voice": "melody"
+  },
+  {
+    "start": 9.37,
+    "end": 9.4,
+    "duration_sec": 0.03,
+    "pitch_hz": 73.15,
+    "note_name": "D-2",
+    "mean_confidence": 0.3539,
+    "voice": "melody"
+  },
+  {
+    "start": 9.41,
+    "end": 9.48,
+    "duration_sec": 0.07,
+    "pitch_hz": 73.2,
+    "note_name": "D-2",
+    "mean_confidence": 0.4234,
+    "voice": "melody"
+  },
+  {
+    "start": 9.53,
+    "end": 10.89,
+    "duration_sec": 1.36,
+    "pitch_hz": 72.5,
+    "note_name": "D-2",
+    "mean_confidence": 0.6359,
+    "voice": "melody"
+  },
+  {
+    "start": 10.9,
+    "end": 11.35,
+    "duration_sec": 0.45,
+    "pitch_hz": 392.02,
+    "note_name": "G0",
+    "mean_confidence": 0.6276,
+    "voice": "bass"
+  },
+  {
+    "start": 11.03,
+    "end": 12.02,
+    "duration_sec": 0.99,
+    "pitch_hz": 392.09,
+    "note_name": "G0",
+    "mean_confidence": 0.8946,
+    "voice": "melody"
+  },
+  {
+    "start": 11.36,
+    "end": 11.4,
+    "duration_sec": 0.04,
+    "pitch_hz": 391.75,
+    "note_name": "G0",
+    "mean_confidence": 0.3582,
+    "voice": "bass"
+  },
+  {
+    "start": 11.41,
+    "end": 11.47,
+    "duration_sec": 0.06,
+    "pitch_hz": 392.02,
+    "note_name": "G0",
+    "mean_confidence": 0.35,
+    "voice": "bass"
+  },
+  {
+    "start": 11.82,
+    "end": 11.93,
+    "duration_sec": 0.11,
+    "pitch_hz": 390.15,
+    "note_name": "G0",
+    "mean_confidence": 0.7809,
+    "voice": "bass"
+  },
+  {
+    "start": 12.03,
+    "end": 12.39,
+    "duration_sec": 0.36,
+    "pitch_hz": 440.52,
+    "note_name": "A0",
+    "mean_confidence": 0.8067,
+    "voice": "melody"
+  },
+  {
+    "start": 12.1,
+    "end": 13.21,
+    "duration_sec": 1.11,
+    "pitch_hz": 49.01,
+    "note_name": "G-3",
+    "mean_confidence": 0.8758,
+    "voice": "bass"
+  },
+  {
+    "start": 12.47,
+    "end": 13.12,
+    "duration_sec": 0.65,
+    "pitch_hz": 147.24,
+    "note_name": "D-1",
+    "mean_confidence": 0.4997,
+    "voice": "melody"
+  },
+  {
+    "start": 13.19,
+    "end": 14.22,
+    "duration_sec": 1.03,
+    "pitch_hz": 391.72,
+    "note_name": "G0",
+    "mean_confidence": 0.8752,
+    "voice": "melody"
+  },
+  {
+    "start": 13.22,
+    "end": 14.25,
+    "duration_sec": 1.03,
+    "pitch_hz": 48.99,
+    "note_name": "G-3",
+    "mean_confidence": 0.8287,
+    "voice": "bass"
+  },
+  {
+    "start": 14.27,
+    "end": 14.41,
+    "duration_sec": 0.14,
+    "pitch_hz": 588.17,
+    "note_name": "D1",
+    "mean_confidence": 0.7071,
+    "voice": "melody"
+  },
+  {
+    "start": 14.3,
+    "end": 15.35,
+    "duration_sec": 1.05,
+    "pitch_hz": 49.14,
+    "note_name": "G-3",
+    "mean_confidence": 0.9009,
+    "voice": "bass"
+  },
+  {
+    "start": 14.48,
+    "end": 14.53,
+    "duration_sec": 0.05,
+    "pitch_hz": 295.07,
+    "note_name": "D0",
+    "mean_confidence": 0.3991,
+    "voice": "melody"
+  },
+  {
+    "start": 14.75,
+    "end": 14.94,
+    "duration_sec": 0.19,
+    "pitch_hz": 48.98,
+    "note_name": "G-3",
+    "mean_confidence": 0.487,
+    "voice": "melody"
+  },
+  {
+    "start": 14.96,
+    "end": 15.02,
+    "duration_sec": 0.06,
+    "pitch_hz": 48.95,
+    "note_name": "G-3",
+    "mean_confidence": 0.451,
+    "voice": "melody"
+  },
+  {
+    "start": 15.26,
+    "end": 15.32,
+    "duration_sec": 0.06,
+    "pitch_hz": 49.07,
+    "note_name": "G-3",
+    "mean_confidence": 0.3837,
+    "voice": "melody"
+  },
+  {
+    "start": 15.4,
+    "end": 17.52,
+    "duration_sec": 2.12,
+    "pitch_hz": 65.17,
+    "note_name": "C-3",
+    "mean_confidence": 0.8823,
+    "voice": "bass"
+  },
+  {
+    "start": 15.41,
+    "end": 17.52,
+    "duration_sec": 2.11,
+    "pitch_hz": 65.34,
+    "note_name": "C-3",
+    "mean_confidence": 0.8429,
+    "voice": "melody"
+  },
+  {
+    "start": 17.66,
+    "end": 18.41,
+    "duration_sec": 0.75,
+    "pitch_hz": 391.96,
+    "note_name": "G0",
+    "mean_confidence": 0.9184,
+    "voice": "bass"
+  },
+  {
+    "start": 17.66,
+    "end": 18.71,
+    "duration_sec": 1.05,
+    "pitch_hz": 391.99,
+    "note_name": "G0",
+    "mean_confidence": 0.9341,
+    "voice": "melody"
+  },
+  {
+    "start": 18.49,
+    "end": 18.6,
+    "duration_sec": 0.11,
+    "pitch_hz": 390.62,
+    "note_name": "G0",
+    "mean_confidence": 0.8538,
+    "voice": "bass"
+  },
+  {
+    "start": 18.68,
+    "end": 20.87,
+    "duration_sec": 2.19,
+    "pitch_hz": 130.57,
+    "note_name": "C-2",
+    "mean_confidence": 0.6869,
+    "voice": "bass"
+  },
+  {
+    "start": 18.79,
+    "end": 19.23,
+    "duration_sec": 0.44,
+    "pitch_hz": 130.72,
+    "note_name": "C-2",
+    "mean_confidence": 0.6968,
+    "voice": "melody"
+  },
+  {
+    "start": 19.28,
+    "end": 19.48,
+    "duration_sec": 0.2,
+    "pitch_hz": 261.75,
+    "note_name": "C0",
+    "mean_confidence": 0.6385,
+    "voice": "melody"
+  },
+  {
+    "start": 19.54,
+    "end": 20.9,
+    "duration_sec": 1.36,
+    "pitch_hz": 130.82,
+    "note_name": "C-1",
+    "mean_confidence": 0.8053,
+    "voice": "melody"
+  },
+  {
+    "start": 21.01,
+    "end": 21.74,
+    "duration_sec": 0.73,
+    "pitch_hz": 261.37,
+    "note_name": "C-1",
+    "mean_confidence": 0.7645,
+    "voice": "melody"
+  },
+  {
+    "start": 21.03,
+    "end": 21.07,
+    "duration_sec": 0.04,
+    "pitch_hz": 258.77,
+    "note_name": "C-1",
+    "mean_confidence": 0.3606,
+    "voice": "bass"
+  },
+  {
+    "start": 21.08,
+    "end": 21.36,
+    "duration_sec": 0.28,
+    "pitch_hz": 261.23,
+    "note_name": "C-1",
+    "mean_confidence": 0.564,
+    "voice": "bass"
+  },
+  {
+    "start": 21.48,
+    "end": 21.51,
+    "duration_sec": 0.03,
+    "pitch_hz": 84.98,
+    "note_name": "F-2",
+    "mean_confidence": 0.5878,
+    "voice": "bass"
+  },
+  {
+    "start": 21.51,
+    "end": 22.01,
+    "duration_sec": 0.5,
+    "pitch_hz": 83.2,
+    "note_name": "E-2",
+    "mean_confidence": 0.5925,
+    "voice": "bass"
+  },
+  {
+    "start": 21.82,
+    "end": 21.85,
+    "duration_sec": 0.03,
+    "pitch_hz": 260.5,
+    "note_name": "C-1",
+    "mean_confidence": 0.3677,
+    "voice": "melody"
+  },
+  {
+    "start": 22.01,
+    "end": 24.25,
+    "duration_sec": 2.24,
+    "pitch_hz": 87.14,
+    "note_name": "F-2",
+    "mean_confidence": 0.8841,
+    "voice": "bass"
+  },
+  {
+    "start": 22.04,
+    "end": 23.04,
+    "duration_sec": 1.0,
+    "pitch_hz": 87.09,
+    "note_name": "F-2",
+    "mean_confidence": 0.893,
+    "voice": "melody"
+  },
+  {
+    "start": 23.17,
+    "end": 23.77,
+    "duration_sec": 0.6,
+    "pitch_hz": 440.57,
+    "note_name": "A0",
+    "mean_confidence": 0.9224,
+    "voice": "melody"
+  },
+  {
+    "start": 23.9,
+    "end": 24.14,
+    "duration_sec": 0.24,
+    "pitch_hz": 87.11,
+    "note_name": "F-2",
+    "mean_confidence": 0.8594,
+    "voice": "melody"
+  },
+  {
+    "start": 24.31,
+    "end": 24.34,
+    "duration_sec": 0.03,
+    "pitch_hz": 89.21,
+    "note_name": "F-2",
+    "mean_confidence": 0.3511,
+    "voice": "bass"
+  },
+  {
+    "start": 24.31,
+    "end": 24.82,
+    "duration_sec": 0.51,
+    "pitch_hz": 696.0,
+    "note_name": "F1",
+    "mean_confidence": 0.6491,
+    "voice": "melody"
+  },
+  {
+    "start": 24.35,
+    "end": 24.4,
+    "duration_sec": 0.05,
+    "pitch_hz": 89.89,
+    "note_name": "F#-2",
+    "mean_confidence": 0.3414,
+    "voice": "bass"
+  },
+  {
+    "start": 24.41,
+    "end": 24.46,
+    "duration_sec": 0.05,
+    "pitch_hz": 89.95,
+    "note_name": "F#-2",
+    "mean_confidence": 0.3661,
+    "voice": "bass"
+  },
+  {
+    "start": 24.48,
+    "end": 24.66,
+    "duration_sec": 0.18,
+    "pitch_hz": 90.35,
+    "note_name": "F#-2",
+    "mean_confidence": 0.3678,
+    "voice": "bass"
+  },
+  {
+    "start": 24.67,
+    "end": 25.1,
+    "duration_sec": 0.43,
+    "pitch_hz": 91.4,
+    "note_name": "F#-2",
+    "mean_confidence": 0.5309,
+    "voice": "bass"
+  },
+  {
+    "start": 24.83,
+    "end": 24.86,
+    "duration_sec": 0.03,
+    "pitch_hz": 693.84,
+    "note_name": "F1",
+    "mean_confidence": 0.371,
+    "voice": "melody"
+  },
+  {
+    "start": 24.89,
+    "end": 24.96,
+    "duration_sec": 0.07,
+    "pitch_hz": 691.38,
+    "note_name": "F1",
+    "mean_confidence": 0.3985,
+    "voice": "melody"
+  },
+  {
+    "start": 24.97,
+    "end": 25.07,
+    "duration_sec": 0.1,
+    "pitch_hz": 686.81,
+    "note_name": "F1",
+    "mean_confidence": 0.4401,
+    "voice": "melody"
+  },
+  {
+    "start": 25.08,
+    "end": 25.38,
+    "duration_sec": 0.3,
+    "pitch_hz": 698.41,
+    "note_name": "F1",
+    "mean_confidence": 0.9141,
+    "voice": "melody"
+  },
+  {
+    "start": 25.16,
+    "end": 25.35,
+    "duration_sec": 0.19,
+    "pitch_hz": 92.14,
+    "note_name": "F#-2",
+    "mean_confidence": 0.5415,
+    "voice": "bass"
+  },
+  {
+    "start": 25.38,
+    "end": 25.5,
+    "duration_sec": 0.12,
+    "pitch_hz": 663.48,
+    "note_name": "E1",
+    "mean_confidence": 0.6274,
+    "voice": "melody"
+  },
+  {
+    "start": 25.41,
+    "end": 26.46,
+    "duration_sec": 1.05,
+    "pitch_hz": 97.85,
+    "note_name": "G-2",
+    "mean_confidence": 0.7667,
+    "voice": "bass"
+  },
+  {
+    "start": 25.69,
+    "end": 25.74,
+    "duration_sec": 0.05,
+    "pitch_hz": 98.25,
+    "note_name": "G-2",
+    "mean_confidence": 0.3565,
+    "voice": "melody"
+  },
+  {
+    "start": 25.78,
+    "end": 25.81,
+    "duration_sec": 0.03,
+    "pitch_hz": 98.28,
+    "note_name": "G-2",
+    "mean_confidence": 0.363,
+    "voice": "melody"
+  },
+  {
+    "start": 25.87,
+    "end": 25.91,
+    "duration_sec": 0.04,
+    "pitch_hz": 98.1,
+    "note_name": "G-2",
+    "mean_confidence": 0.412,
+    "voice": "melody"
+  },
+  {
+    "start": 25.92,
+    "end": 25.96,
+    "duration_sec": 0.04,
+    "pitch_hz": 98.09,
+    "note_name": "G-2",
+    "mean_confidence": 0.385,
+    "voice": "melody"
+  },
+  {
+    "start": 25.99,
+    "end": 26.46,
+    "duration_sec": 0.47,
+    "pitch_hz": 98.06,
+    "note_name": "G-2",
+    "mean_confidence": 0.6723,
+    "voice": "melody"
+  },
+  {
+    "start": 26.47,
+    "end": 26.52,
+    "duration_sec": 0.05,
+    "pitch_hz": 99.18,
+    "note_name": "G-2",
+    "mean_confidence": 0.35,
+    "voice": "melody"
+  },
+  {
+    "start": 26.49,
+    "end": 27.68,
+    "duration_sec": 1.19,
+    "pitch_hz": 97.85,
+    "note_name": "G-2",
+    "mean_confidence": 0.7456,
+    "voice": "bass"
+  },
+  {
+    "start": 26.56,
+    "end": 27.68,
+    "duration_sec": 1.12,
+    "pitch_hz": 98.2,
+    "note_name": "G-2",
+    "mean_confidence": 0.5662,
+    "voice": "melody"
+  },
+  {
+    "start": 27.68,
+    "end": 27.71,
+    "duration_sec": 0.03,
+    "pitch_hz": 93.44,
+    "note_name": "F#-2",
+    "mean_confidence": 0.4301,
+    "voice": "bass"
+  },
+  {
+    "start": 27.69,
+    "end": 27.72,
+    "duration_sec": 0.03,
+    "pitch_hz": 98.36,
+    "note_name": "G-2",
+    "mean_confidence": 0.4706,
+    "voice": "melody"
+  },
+  {
+    "start": 27.74,
+    "end": 27.77,
+    "duration_sec": 0.03,
+    "pitch_hz": 97.83,
+    "note_name": "G-2",
+    "mean_confidence": 0.4886,
+    "voice": "melody"
+  },
+  {
+    "start": 27.75,
+    "end": 27.97,
+    "duration_sec": 0.22,
+    "pitch_hz": 49.26,
+    "note_name": "G-3",
+    "mean_confidence": 0.7966,
+    "voice": "bass"
+  },
+  {
+    "start": 27.78,
+    "end": 28.12,
+    "duration_sec": 0.34,
+    "pitch_hz": 97.85,
+    "note_name": "G-2",
+    "mean_confidence": 0.5773,
+    "voice": "melody"
+  },
+  {
+    "start": 28.02,
+    "end": 29.0,
+    "duration_sec": 0.98,
+    "pitch_hz": 98.02,
+    "note_name": "G-2",
+    "mean_confidence": 0.7037,
+    "voice": "bass"
+  },
+  {
+    "start": 28.22,
+    "end": 29.03,
+    "duration_sec": 0.81,
+    "pitch_hz": 347.11,
+    "note_name": "F0",
+    "mean_confidence": 0.6379,
+    "voice": "melody"
+  },
+  {
+    "start": 29.03,
+    "end": 29.1,
+    "duration_sec": 0.07,
+    "pitch_hz": 328.23,
+    "note_name": "E0",
+    "mean_confidence": 0.5257,
+    "voice": "melody"
+  },
+  {
+    "start": 29.06,
+    "end": 33.53,
+    "duration_sec": 4.47,
+    "pitch_hz": 65.06,
+    "note_name": "C-3",
+    "mean_confidence": 0.8089,
+    "voice": "bass"
+  },
+  {
+    "start": 29.25,
+    "end": 32.5,
+    "duration_sec": 3.25,
+    "pitch_hz": 65.32,
+    "note_name": "C-3",
+    "mean_confidence": 0.8769,
+    "voice": "melody"
+  },
+  {
+    "start": 32.55,
+    "end": 32.95,
+    "duration_sec": 0.4,
+    "pitch_hz": 130.56,
+    "note_name": "C-2",
+    "mean_confidence": 0.7189,
+    "voice": "melody"
+  },
+  {
+    "start": 33.0,
+    "end": 33.53,
+    "duration_sec": 0.53,
+    "pitch_hz": 65.11,
+    "note_name": "C-3",
+    "mean_confidence": 0.6715,
+    "voice": "melody"
+  },
+  {
+    "start": 33.54,
+    "end": 33.69,
+    "duration_sec": 0.15,
+    "pitch_hz": 64.85,
+    "note_name": "C-3",
+    "mean_confidence": 0.7347,
+    "voice": "bass"
+  },
+  {
+    "start": 33.55,
+    "end": 33.72,
+    "duration_sec": 0.17,
+    "pitch_hz": 65.17,
+    "note_name": "C-3",
+    "mean_confidence": 0.6461,
+    "voice": "melody"
+  },
+  {
+    "start": 33.75,
+    "end": 33.78,
+    "duration_sec": 0.03,
+    "pitch_hz": 65.23,
+    "note_name": "C-3",
+    "mean_confidence": 0.6718,
+    "voice": "melody"
+  },
+  {
+    "start": 33.84,
+    "end": 33.88,
+    "duration_sec": 0.04,
+    "pitch_hz": 198.63,
+    "note_name": "G-1",
+    "mean_confidence": 0.4322,
+    "voice": "bass"
+  }
+]

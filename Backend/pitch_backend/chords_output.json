@@ -1,0 +1,282 @@
+[
+  {
+    "start": 4.25,
+    "end": 5.25,
+    "chord_symbol": "C",
+    "root": "C",
+    "quality": "maj",
+    "bass_note": "G"
+  },
+  {
+    "start": 5.0,
+    "end": 5.75,
+    "chord_symbol": "Gsus2",
+    "root": "G",
+    "quality": "sus2",
+    "bass_note": "G"
+  },
+  {
+    "start": 5.5,
+    "end": 6.25,
+    "chord_symbol": "D",
+    "root": "D",
+    "quality": "maj",
+    "bass_note": "A"
+  },
+  {
+    "start": 6.0,
+    "end": 6.5,
+    "chord_symbol": "Dsus4",
+    "root": "D",
+    "quality": "sus4",
+    "bass_note": "A"
+  },
+  {
+    "start": 6.25,
+    "end": 6.75,
+    "chord_symbol": "Gsus2",
+    "root": "G",
+    "quality": "sus2",
+    "bass_note": "G"
+  },
+  {
+    "start": 6.5,
+    "end": 7.5,
+    "chord_symbol": "C",
+    "root": "C",
+    "quality": "maj",
+    "bass_note": "G"
+  },
+  {
+    "start": 7.25,
+    "end": 7.75,
+    "chord_symbol": "Emin",
+    "root": "E",
+    "quality": "min",
+    "bass_note": "E"
+  },
+  {
+    "start": 7.5,
+    "end": 8.0,
+    "chord_symbol": "Amin7",
+    "root": "A",
+    "quality": "min7",
+    "bass_note": "E"
+  },
+  {
+    "start": 7.75,
+    "end": 8.25,
+    "chord_symbol": "Eaug",
+    "root": "E",
+    "quality": "aug",
+    "bass_note": "E"
+  },
+  {
+    "start": 8.0,
+    "end": 8.5,
+    "chord_symbol": "Amin7",
+    "root": "A",
+    "quality": "min7",
+    "bass_note": "E"
+  },
+  {
+    "start": 8.25,
+    "end": 9.0,
+    "chord_symbol": "Emin7",
+    "root": "E",
+    "quality": "min7",
+    "bass_note": "D"
+  },
+  {
+    "start": 8.75,
+    "end": 10.75,
+    "chord_symbol": "D",
+    "root": "D",
+    "quality": "maj",
+    "bass_note": "D"
+  },
+  {
+    "start": 10.5,
+    "end": 11.25,
+    "chord_symbol": "Dsus4",
+    "root": "D",
+    "quality": "sus4",
+    "bass_note": "D"
+  },
+  {
+    "start": 11.0,
+    "end": 12.0,
+    "chord_symbol": "C",
+    "root": "C",
+    "quality": "maj",
+    "bass_note": "G"
+  },
+  {
+    "start": 11.75,
+    "end": 12.75,
+    "chord_symbol": "Gsus2",
+    "root": "G",
+    "quality": "sus2",
+    "bass_note": "G"
+  },
+  {
+    "start": 12.5,
+    "end": 13.5,
+    "chord_symbol": "Csus2",
+    "root": "C",
+    "quality": "sus2",
+    "bass_note": "G"
+  },
+  {
+    "start": 13.25,
+    "end": 14.25,
+    "chord_symbol": "C",
+    "root": "C",
+    "quality": "maj",
+    "bass_note": "G"
+  },
+  {
+    "start": 14.0,
+    "end": 15.0,
+    "chord_symbol": "Csus2",
+    "root": "C",
+    "quality": "sus2",
+    "bass_note": "G"
+  },
+  {
+    "start": 14.75,
+    "end": 15.25,
+    "chord_symbol": "C",
+    "root": "C",
+    "quality": "maj",
+    "bass_note": "G"
+  },
+  {
+    "start": 15.0,
+    "end": 18.0,
+    "chord_symbol": "C",
+    "root": "C",
+    "quality": "maj",
+    "bass_note": "C"
+  },
+  {
+    "start": 17.75,
+    "end": 18.5,
+    "chord_symbol": "C",
+    "root": "C",
+    "quality": "maj",
+    "bass_note": "G"
+  },
+  {
+    "start": 18.25,
+    "end": 21.25,
+    "chord_symbol": "C",
+    "root": "C",
+    "quality": "maj",
+    "bass_note": "C"
+  },
+  {
+    "start": 21.0,
+    "end": 21.5,
+    "chord_symbol": "Csus4",
+    "root": "C",
+    "quality": "sus4",
+    "bass_note": "C"
+  },
+  {
+    "start": 21.25,
+    "end": 21.75,
+    "chord_symbol": "Fmaj7",
+    "root": "F",
+    "quality": "maj7",
+    "bass_note": "C"
+  },
+  {
+    "start": 21.5,
+    "end": 22.5,
+    "chord_symbol": "Fmaj7",
+    "root": "F",
+    "quality": "maj7",
+    "bass_note": "E"
+  },
+  {
+    "start": 22.25,
+    "end": 24.25,
+    "chord_symbol": "F",
+    "root": "F",
+    "quality": "maj",
+    "bass_note": "F"
+  },
+  {
+    "start": 24.0,
+    "end": 24.75,
+    "chord_symbol": "F#maj7",
+    "root": "F#",
+    "quality": "maj7",
+    "bass_note": "F"
+  },
+  {
+    "start": 24.5,
+    "end": 25.75,
+    "chord_symbol": "F#maj7",
+    "root": "F#",
+    "quality": "maj7",
+    "bass_note": "F#"
+  },
+  {
+    "start": 25.5,
+    "end": 27.5,
+    "chord_symbol": "C",
+    "root": "C",
+    "quality": "maj",
+    "bass_note": "G"
+  },
+  {
+    "start": 27.25,
+    "end": 28.0,
+    "chord_symbol": "Gmaj7",
+    "root": "G",
+    "quality": "maj7",
+    "bass_note": "F#"
+  },
+  {
+    "start": 27.75,
+    "end": 29.0,
+    "chord_symbol": "Csus4",
+    "root": "C",
+    "quality": "sus4",
+    "bass_note": "G"
+  },
+  {
+    "start": 28.75,
+    "end": 29.25,
+    "chord_symbol": "C",
+    "root": "C",
+    "quality": "maj",
+    "bass_note": "C"
+  },
+  {
+    "start": 29.0,
+    "end": 29.5,
+    "chord_symbol": "Fmaj7",
+    "root": "F",
+    "quality": "maj7",
+    "bass_note": "C"
+  },
+  {
+    "start": 29.25,
+    "end": 33.88,
+    "chord_symbol": "C",
+    "root": "C",
+    "quality": "maj",
+    "bass_note": "C"
+  },
+  {
+    "start": 33.75,
+    "end": 33.88,
+    "chord_symbol": "C",
+    "root": "C",
+    "quality": "maj",
+    "bass_note": "G"
+  }
+]

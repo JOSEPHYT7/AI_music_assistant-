@@ -1,0 +1,8 @@
+{
+  "estimated_accuracy": 0.748,
+  "note_confidence_avg": 0.6065,
+  "diatonic_fraction": 0.9375,
+  "key_confidence": 1.0,
+  "num_notes": 96,
+  "message": "Moderate: sheet is a useful draft; expect some wrong notes or rhythms. See ACCURACY_GUIDE.md."
+}

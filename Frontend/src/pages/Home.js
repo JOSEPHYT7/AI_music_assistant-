@@ -4,79 +4,62 @@ import { Link } from 'react-router-dom';
 const Home = () => {
   return (
     <div className="flex flex-col">
-      {/* Hero Section */}
-      <div className="flex-1 flex items-center justify-center px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto text-center">
-          {/* Main Title */}
-          <div className="mb-12 animate-fade-in">
-            <h1 className="text-5xl md:text-7xl font-bold gradient-text mb-6 text-center">
-              AI Music Assistant
-            </h1>
-            <div className="text-2xl md:text-3xl text-white mb-8 text-center font-light">
-              End-to-End Musical Notes, Chords, and Music Sheet Generation
-            </div>
-            <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed text-center">
-              Transform your lyrics or voice recordings into beautiful musical compositions. 
-              Our AI-powered system generates notes, chords, and professional sheet music automatically.
-            </p>
-          </div>
+      <div className="flex-1 flex items-center justify-center px-4 sm:px-6 lg:px-8 py-12">
+        <div className="max-w-3xl mx-auto text-center">
+          <h1 className="text-3xl sm:text-4xl font-semibold text-slate-100 mb-4 tracking-tight">
+            AI Music Assistant
+          </h1>
+          <p className="text-slate-400 text-lg mb-2">
+            From song to play guide — learn to play any song on piano.
+          </p>
+          <p className="text-slate-500 text-base max-w-xl mx-auto leading-relaxed mb-10">
+            Upload your song (MP3, WAV, or MIDI) and get a step-by-step play guide and sheet music. 
+            The system tells you which keys to press and when.
+          </p>
 
-          {/* Feature Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-            <div className="modern-card rounded-3xl p-8 text-left animate-scale-in hover:scale-105 transition-transform duration-300">
-              <div className="text-5xl mb-6 animate-bounce-slow">📝</div>
-              <h3 className="text-2xl font-bold gradient-text mb-4">Lyrics Input</h3>
-              <p className="text-gray-300 text-lg leading-relaxed">
-                Type your song lyrics and let our AI generate the perfect musical accompaniment with notes and chords.
-              </p>
-            </div>
-            <div className="modern-card rounded-3xl p-8 text-left animate-scale-in hover:scale-105 transition-transform duration-300" style={{ animationDelay: '0.2s' }}>
-              <div className="text-5xl mb-6 animate-bounce-slow" style={{ animationDelay: '1s' }}>🎤</div>
-              <h3 className="text-2xl font-bold gradient-text mb-4">Voice Input</h3>
-              <p className="text-gray-300 text-lg leading-relaxed">
-                Hum or sing your melody and our system will transcribe it into musical notation and sheet music.
-              </p>
-            </div>
-          </div>
-
-          {/* Action Buttons */}
-          <div className="flex flex-col sm:flex-row gap-6 justify-center mb-16">
+          <div className="flex flex-wrap gap-3 justify-center">
             <Link
-              to="/lyrics"
-              className="group bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-400 hover:to-primary-500 text-white font-bold py-5 px-10 rounded-2xl transition-all duration-300 transform hover:scale-105 hover:shadow-2xl hover:shadow-primary-500/25 flex items-center justify-center space-x-3 text-lg"
+              to="/upload"
+              className="inline-flex items-center justify-center gap-2 bg-accent-500 hover:bg-accent-600 text-white font-medium px-6 py-3 rounded-lg transition-colors text-sm"
             >
-              <span className="text-2xl group-hover:animate-bounce">📝</span>
-              <span>Try with Lyrics</span>
+              Upload song & get play guide
             </Link>
             <Link
-              to="/voice"
-              className="group bg-gradient-to-r from-secondary-500 to-secondary-600 hover:from-secondary-400 hover:to-secondary-500 text-white font-bold py-5 px-10 rounded-2xl transition-all duration-300 transform hover:scale-105 hover:shadow-2xl hover:shadow-secondary-500/25 flex items-center justify-center space-x-3 text-lg"
+              to="/lyrics-to-notes"
+              className="inline-flex items-center justify-center gap-2 border border-slate-500 hover:border-slate-400 text-slate-200 font-medium px-6 py-3 rounded-lg transition-colors text-sm"
             >
-              <span className="text-2xl group-hover:animate-bounce">🎤</span>
-              <span>Try with Voice</span>
+              Lyrics to notes & chords
             </Link>
           </div>
 
-          {/* Instructions */}
-          <div className="modern-card rounded-3xl p-8 max-w-4xl mx-auto animate-slide-up">
-            <h3 className="text-2xl font-bold gradient-text mb-8 text-center">How it works</h3>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-              <div className="group">
-                <div className="text-4xl mb-4 group-hover:animate-bounce">1️⃣</div>
-                <h4 className="text-lg font-semibold text-white mb-2">Input</h4>
-                <p className="text-gray-300">Input your lyrics or record your voice</p>
+          <div className="mt-14 text-left">
+            <h2 className="text-sm font-semibold text-slate-300 uppercase tracking-wider mb-6">How it works</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
+              <div>
+                <span className="text-xs font-medium text-slate-500">Step 1</span>
+                <h3 className="text-slate-100 font-medium mt-1">Upload</h3>
+                <p className="text-slate-500 text-sm mt-1">Upload your song file (MP3, WAV, or MIDI).</p>
               </div>
-              <div className="group">
-                <div className="text-4xl mb-4 group-hover:animate-bounce" style={{ animationDelay: '0.2s' }}>2️⃣</div>
-                <h4 className="text-lg font-semibold text-white mb-2">Process</h4>
-                <p className="text-gray-300">AI processes and generates musical elements</p>
+              <div>
+                <span className="text-xs font-medium text-slate-500">Step 2</span>
+                <h3 className="text-slate-100 font-medium mt-1">Process</h3>
+                <p className="text-slate-500 text-sm mt-1">We analyze the audio and generate a play guide and sheet music.</p>
               </div>
-              <div className="group">
-                <div className="text-4xl mb-4 group-hover:animate-bounce" style={{ animationDelay: '0.4s' }}>3️⃣</div>
-                <h4 className="text-lg font-semibold text-white mb-2">Download</h4>
-                <p className="text-gray-300">Download your sheet music as PDF</p>
+              <div>
+                <span className="text-xs font-medium text-slate-500">Step 3</span>
+                <h3 className="text-slate-100 font-medium mt-1">Learn & play</h3>
+                <p className="text-slate-500 text-sm mt-1">Use the play guide and sheet music to learn the song.</p>
               </div>
             </div>
+          </div>
+
+          <div className="mt-12 modern-card rounded-xl p-6 text-left">
+            <h2 className="text-sm font-semibold text-slate-300 uppercase tracking-wider mb-4">What you get</h2>
+            <ul className="text-slate-400 text-sm space-y-3">
+              <li><span className="text-slate-200 font-medium">Play guide (learn)</span> — At each second, which piano keys to press (right / left hand).</li>
+              <li><span className="text-slate-200 font-medium">Play guide (CSV)</span> — Time, piano key, duration, and hand for follow-along or export.</li>
+              <li><span className="text-slate-200 font-medium">Sheet music</span> — Staff notation as image and PDF.</li>
+            </ul>
           </div>
         </div>
       </div>

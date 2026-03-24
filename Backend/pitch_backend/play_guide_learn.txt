@@ -1,0 +1,136 @@
+How to play: song
+============================================================
+
+This guide tells you at each moment which piano key(s) to press.
+  • Right hand = melody (higher notes).  Left hand = bass (lower notes).
+  • Play the song and follow the time (e.g. 1:30 = 1 min 30 sec).
+
+--- BY SECOND (what to hold at each moment) ---
+
+  At 0:05 (sec 5) — Right: G4  |  Left: G4
+  At 0:06 (sec 6) — Left: A3
+  At 0:07 (sec 7) — Right: G4  |  Left: G4
+  At 0:08 (sec 8) — Right: C4  |  Left: E2
+  At 0:09 (sec 9) — Left: D2
+  At 0:10 (sec 10) — Right: D2  |  Left: D2
+  At 0:11 (sec 11) — Left: G4
+  At 0:12 (sec 12) — Right: G4
+  At 0:13 (sec 13) — Right: D3  |  Left: G1
+  At 0:14 (sec 14) — Right: G4  |  Left: G1
+  At 0:15 (sec 15) — Right: G1  |  Left: G1
+  At 0:16 (sec 16) — Right: C2  |  Left: C2
+  At 0:17 (sec 17) — Right: C2  |  Left: C2
+  At 0:18 (sec 18) — Right: G4  |  Left: G4
+  At 0:19 (sec 19) — Right: C3  |  Left: C3
+  At 0:20 (sec 20) — Right: C3  |  Left: C3
+  At 0:22 (sec 22) — Left: E2
+  At 0:23 (sec 23) — Right: F2  |  Left: F2
+  At 0:24 (sec 24) — Right: F2  |  Left: F2
+  At 0:25 (sec 25) — Right: F5  |  Left: F#2
+  At 0:26 (sec 26) — Right: G2  |  Left: G2
+  At 0:27 (sec 27) — Right: G2  |  Left: G2
+  At 0:28 (sec 28) — Right: G2
+  At 0:29 (sec 29) — Right: F4
+  At 0:30 (sec 30) — Right: C2  |  Left: C2
+  At 0:31 (sec 31) — Right: C2  |  Left: C2
+  At 0:32 (sec 32) — Right: C2  |  Left: C2
+  At 0:33 (sec 33) — Right: C2  |  Left: C2
+
+--- CHRONOLOGICAL (when to press each key) ---
+
+  At 0:04 — Press G4 (Right hand), hold 1.11 s
+  At 0:04 — Press G4 (Left hand), hold 0.8 s
+  At 0:05 — Press G4 (Left hand), hold 0.18 s
+  At 0:05 — Press A4 (Right hand), hold 0.6 s
+  At 0:05 — Press A4 (Left hand), hold 0.03 s
+  At 0:05 — Press A4 (Left hand), hold 0.13 s
+  At 0:05 — Press A3 (Left hand), hold 0.83 s
+  At 0:06 — Press A3 (Right hand), hold 0.44 s
+  At 0:06 — Press G4 (Right hand), hold 1.16 s
+  At 0:06 — Press G4 (Left hand), hold 0.03 s
+  At 0:06 — Press G4 (Left hand), hold 0.59 s
+  At 0:07 — Press G4 (Left hand), hold 0.04 s
+  At 0:07 — Press G4 (Left hand), hold 0.12 s
+  At 0:07 — Press G4 (Left hand), hold 0.05 s
+  At 0:07 — Press E2 (Left hand), hold 1.08 s
+  At 0:07 — Press G4 (Right hand), hold 0.06 s
+  At 0:07 — Press C4 (Right hand), hold 0.48 s
+  At 0:08 — Press G4 (Right hand), hold 0.26 s
+  At 0:08 — Press D2 (Left hand), hold 2.03 s
+  At 0:09 — Press D2 (Right hand), hold 0.05 s
+  At 0:09 — Press D2 (Right hand), hold 0.04 s
+  At 0:09 — Press D2 (Right hand), hold 0.03 s
+  At 0:09 — Press D2 (Right hand), hold 0.07 s
+  At 0:09 — Press D2 (Right hand), hold 1.36 s
+  At 0:10 — Press G4 (Left hand), hold 0.45 s
+  At 0:11 — Press G4 (Right hand), hold 0.99 s
+  At 0:11 — Press G4 (Left hand), hold 0.04 s
+  At 0:11 — Press G4 (Left hand), hold 0.06 s
+  At 0:11 — Press G4 (Left hand), hold 0.11 s
+  At 0:12 — Press A4 (Right hand), hold 0.36 s
+  At 0:12 — Press G1 (Left hand), hold 1.11 s
+  At 0:12 — Press D3 (Right hand), hold 0.65 s
+  At 0:13 — Press G4 (Right hand), hold 1.03 s
+  At 0:13 — Press G1 (Left hand), hold 1.03 s
+  At 0:14 — Press D5 (Right hand), hold 0.14 s
+  At 0:14 — Press G1 (Left hand), hold 1.05 s
+  At 0:14 — Press D4 (Right hand), hold 0.05 s
+  At 0:14 — Press G1 (Right hand), hold 0.19 s
+  At 0:14 — Press G1 (Right hand), hold 0.06 s
+  At 0:15 — Press G1 (Right hand), hold 0.06 s
+  At 0:15 — Press C2 (Left hand), hold 2.12 s
+  At 0:15 — Press C2 (Right hand), hold 2.11 s
+  At 0:17 — Press G4 (Left hand), hold 0.75 s
+  At 0:17 — Press G4 (Right hand), hold 1.05 s
+  At 0:18 — Press G4 (Left hand), hold 0.11 s
+  At 0:18 — Press C3 (Left hand), hold 2.19 s
+  At 0:18 — Press C3 (Right hand), hold 0.44 s
+  At 0:19 — Press C4 (Right hand), hold 0.2 s
+  At 0:19 — Press C3 (Right hand), hold 1.36 s
+  At 0:21 — Press C4 (Right hand), hold 0.73 s
+  At 0:21 — Press C4 (Left hand), hold 0.04 s
+  At 0:21 — Press C4 (Left hand), hold 0.28 s
+  At 0:21 — Press F2 (Left hand), hold 0.03 s
+  At 0:21 — Press E2 (Left hand), hold 0.5 s
+  At 0:21 — Press C4 (Right hand), hold 0.03 s
+  At 0:22 — Press F2 (Left hand), hold 2.24 s
+  At 0:22 — Press F2 (Right hand), hold 1.0 s
+  At 0:23 — Press A4 (Right hand), hold 0.6 s
+  At 0:23 — Press F2 (Right hand), hold 0.24 s
+  At 0:24 — Press F2 (Left hand), hold 0.03 s
+  At 0:24 — Press F5 (Right hand), hold 0.51 s
+  At 0:24 — Press F#2 (Left hand), hold 0.05 s
+  At 0:24 — Press F#2 (Left hand), hold 0.05 s
+  At 0:24 — Press F#2 (Left hand), hold 0.18 s
+  At 0:24 — Press F#2 (Left hand), hold 0.43 s
+  At 0:24 — Press F5 (Right hand), hold 0.03 s
+  At 0:24 — Press F5 (Right hand), hold 0.07 s
+  At 0:24 — Press F5 (Right hand), hold 0.1 s
+  At 0:25 — Press F5 (Right hand), hold 0.3 s
+  At 0:25 — Press F#2 (Left hand), hold 0.19 s
+  At 0:25 — Press E5 (Right hand), hold 0.12 s
+  At 0:25 — Press G2 (Left hand), hold 1.05 s
+  At 0:25 — Press G2 (Right hand), hold 0.05 s
+  At 0:25 — Press G2 (Right hand), hold 0.03 s
+  At 0:25 — Press G2 (Right hand), hold 0.04 s
+  At 0:25 — Press G2 (Right hand), hold 0.04 s
+  At 0:25 — Press G2 (Right hand), hold 0.47 s
+  At 0:26 — Press G2 (Right hand), hold 0.05 s
+  At 0:26 — Press G2 (Left hand), hold 1.19 s
+  At 0:26 — Press G2 (Right hand), hold 1.12 s
+  At 0:27 — Press F#2 (Left hand), hold 0.03 s
+  At 0:27 — Press G2 (Right hand), hold 0.03 s
+  At 0:27 — Press G2 (Right hand), hold 0.03 s
+  At 0:27 — Press G1 (Left hand), hold 0.22 s
+  At 0:27 — Press G2 (Right hand), hold 0.34 s
+  At 0:28 — Press G2 (Left hand), hold 0.98 s
+  At 0:28 — Press F4 (Right hand), hold 0.81 s
+  At 0:29 — Press E4 (Right hand), hold 0.07 s
+  At 0:29 — Press C2 (Left hand), hold 4.47 s
+  At 0:29 — Press C2 (Right hand), hold 3.25 s
+  At 0:32 — Press C3 (Right hand), hold 0.4 s
+  At 0:33 — Press C2 (Right hand), hold 0.53 s
+  At 0:33 — Press C2 (Left hand), hold 0.15 s
+  At 0:33 — Press C2 (Right hand), hold 0.17 s
+  At 0:33 — Press C2 (Right hand), hold 0.03 s
+  At 0:33 — Press G3 (Left hand), hold 0.04 s

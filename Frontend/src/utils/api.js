@@ -1,102 +1,46 @@
 import axios from 'axios';
 
-// Base API configuration
 const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:8000';
 
 const api = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 30000, // 30 seconds timeout
+  timeout: 600000, // 10 min — CREPE + full pipeline can take several minutes
   headers: {
     'Content-Type': 'application/json',
   },
 });
 
-// API endpoints
-export const generateFromLyrics = async (lyrics) => {
-  try {
-    const response = await api.post('/api/generateFromLyrics', {
-      lyrics: lyrics.trim()
-    });
-    return response.data;
-  } catch (error) {
-    console.error('Error generating from lyrics:', error);
-    throw error;
-  }
+/**
+ * Process a song file (MP3, WAV, or MIDI). Returns play guide (learn + CSV), sheet music, notes, chords, key.
+ */
+export const processAudio = async (file, filename = 'song.mp3') => {
+  const formData = new FormData();
+  const name = file instanceof File ? file.name : filename;
+  formData.append('audio', file, name);
+
+  const response = await api.post('/api/process-audio', formData, {
+    headers: {
+      'Content-Type': 'multipart/form-data',
+    },
+  });
+  return response.data;
 };
 
-export const generateFromVoice = async (audioBlob) => {
-  try {
-    const formData = new FormData();
-    formData.append('audio', audioBlob, 'recording.wav');
-
-    const response = await api.post('/api/generateFromVoice', formData, {
-      headers: {
-        'Content-Type': 'multipart/form-data',
-      },
-    });
-    return response.data;
-  } catch (error) {
-    console.error('Error generating from voice:', error);
-    throw error;
-  }
-};
-
-// Get lyrics processing result
-export const getLyricsResult = async (sessionId) => {
-  try {
-    const response = await api.get(`/api/lyrics/${sessionId}`);
-    return response.data;
-  } catch (error) {
-    console.error('Error getting lyrics result:', error);
-    throw error;
-  }
-};
-
-// Get voice processing result
-export const getVoiceResult = async (sessionId) => {
-  try {
-    const response = await api.get(`/api/voice/${sessionId}`);
-    return response.data;
-  } catch (error) {
-    console.error('Error getting voice result:', error);
-    throw error;
-  }
-};
-
-// Health check
+/**
+ * Health check for the backend.
+ */
 export const checkHealth = async () => {
-  try {
-    const response = await api.get('/api/health');
-    return response.data;
-  } catch (error) {
-    console.error('Health check failed:', error);
-    throw error;
-  }
+  const response = await api.get('/api/health');
+  return response.data;
 };
 
-// Mock data for development/demo purposes (fallback)
-export const getMockLyricsResult = () => {
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve({
-        notes: "C4 D4 E4 F4 G4 A4 B4 C5",
-        chords: "C - Am - F - G",
-        sheetUrl: "/placeholder-sheet.png"
-      });
-    }, 3000);
-  });
-};
-
-export const getMockVoiceResult = () => {
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve({
-        notes: "G4 A4 B4 C5 D5 C5 B4 A4 G4",
-        chords: "G - C - D - G",
-        sheetUrl: "/placeholder-sheet.png"
-      });
-    }, 4000);
-  });
+/**
+ * Lyrics to notes: send song lyrics, get back per-line musical notes and chords
+ * plus keyboard image. Body: { lyrics: string }. Returns { lines: [{ lyric, notes, chords }], keyboard_image_base64 }.
+ */
+export const lyricsToNotes = async (lyrics) => {
+  const response = await api.post('/api/lyrics-to-notes', { lyrics });
+  return response.data;
 };
 
 export default api;

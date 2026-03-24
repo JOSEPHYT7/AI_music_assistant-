@@ -1,0 +1,29 @@
+pitch detection:
+python "d:\AI Music Assistan\Backend\pitch_backend\main.py" "d:\AI Music Assistan\song.mp3"
+
+
+Run melody + bass and note representation:
+cd Backend/pitch_backend
+python main.py "d:/AI Music Assistan/song.mp3" --multi-pitch
+
+
+With no plot:
+cd Backend/pitch_backend
+python main.py "d:/AI Music Assistan/song.mp3" --multi-pitch --no-plot
+
+
+pipline running command:
+python "d:\AI Music Assistan\Backend\pitch_backend\main.py" "d:\AI Music Assistan\song2.mp3" --multi-pitch
+
+
+
+frontend:
+cd "d:\AI Music Assistan\Frontend"
+npm install
+npm start
+
+
+backend:
+cd "d:\AI Music Assistan\Backend\pitch_backend"
+pip install -r requirements.txt
+uvicorn server:app --reload --host 0.0.0.0 --port 8000

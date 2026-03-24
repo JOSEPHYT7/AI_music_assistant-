@@ -1,0 +1,26 @@
+{
+  "key_name": "C major",
+  "root": "C",
+  "scale": "major",
+  "confidence": 1.0,
+  "alternatives": [
+    {
+      "key_name": "D minor",
+      "root": "D",
+      "scale": "minor",
+      "score": 103.74
+    },
+    {
+      "key_name": "F major",
+      "root": "F",
+      "scale": "major",
+      "score": 103.74
+    },
+    {
+      "key_name": "A minor",
+      "root": "A",
+      "scale": "minor",
+      "score": 103.74
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+# Pitch detection backend: CREPE (pre-trained deep learning) + .mp3 loading
+# Target: Google Colab / local Python. Install: pip install -r requirements.txt
+
+# CREPE: convolutional neural network for pitch estimation (pre-trained model included).
+# This is the only pitch detector used; no autocorrelation or YIN.
+crepe>=0.0.16
+
+# TensorFlow is the backend for CREPE's Keras model (required by crepe).
+tensorflow>=2.0.0
+
+# Load .mp3 files (librosa uses audioread for mp3 decode).
+librosa>=0.9.0
+
+# NumPy for array handling (used by crepe and this script).
+numpy>=1.19.0
+
+# Optional: for pitch contour plot (main.py --no-plot to skip).
+matplotlib>=3.3.0
+
+# For --multi-pitch: low-pass filter to extract bass band before CREPE.
+scipy>=1.7.0
+
+# Sheet music: MusicXML generation from notes.
+music21>=8.0.0
+
+# MIDI input for best accuracy (notes from source, no pitch guessing).
+pretty_midi>=0.2.9
+
+# Optional: --polyphony uses stem separation for better accuracy on full mixes.
+# pip install demucs
+# demucs
+
+# HTTP API (server.py)
+fastapi>=0.100.0
+uvicorn[standard]>=0.22.0
+python-multipart>=0.0.6
+
+# Musical sheet as Word document (.docx)
+python-docx>=0.8.11
